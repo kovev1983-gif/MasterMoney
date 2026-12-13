@@ -39,6 +39,7 @@ The dashboard shows both numbers. Switch to **Spending pace** to see where youâ€
   <a href="docs/images/en/entry.png"><img src="docs/images/en/entry.png" width="31%" alt="A $125 grocery purchase with a date, person and note"></a>
   <a href="docs/images/en/pace.png"><img src="docs/images/en/pace.png" width="31%" alt="Spending pace with a month-end forecast of $5,935.31"></a>
 </p>
+
 Select any screenshot to enlarge it. [View the original Russian screenshots](https://github.com/kovev1983-gif/MasterMoney/tree/v0.6.0/docs/images).
 
 ## Get started
