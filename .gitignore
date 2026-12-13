@@ -1,0 +1,47 @@
+# Local instructions, planning notes, generated previews and machine settings
+/CLAUDE.md
+/AGENTS.md
+/Техническое задание/
+/outputs/
+/app/docs/
+/app/README.md
+/.local-tools/
+/.codex/
+/.agents/
+/.cache/
+*.local
+.env
+.env.*
+!.env.example
+
+# Runtime files and signing material
+*.p12
+*.pfx
+*.pem
+*.key
+*.keystore
+*.jks
+*.crt
+*.cer
+*.dpapi
+*.sqlite*
+*.db
+*.db-*
+*.dump
+*.backup
+*.bak
+*.log
+*.zip
+*.tgz
+*.tar*
+*.apk
+*.aab
+/android/releases/
+/app/e2e/screenshots/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+/.idea/
+/.vscode/

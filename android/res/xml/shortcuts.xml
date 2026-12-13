@@ -1,0 +1,6 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="connection" android:shortcutShortLabel="@string/connection">
+        <intent android:action="ru.moneysave.mobile.CONNECTION"
+            android:targetPackage="ru.moneysave.mobile" android:targetClass="ru.moneysave.mobile.MainActivity" />
+    </shortcut>
+</shortcuts>

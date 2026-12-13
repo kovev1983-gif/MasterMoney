@@ -1,0 +1,469 @@
+/*
+ * Токены оформления. Собраны с референса заказчика от 10.09.2026: светлая
+ * панель показателей на голубовато-сером фоне, белые карточки со скруглёнными
+ * углами и мягкой тенью, тонкий белый бар слева, диаграммы в связке
+ * зелёный — бирюзовый — синий, красный только для убытков.
+ *
+ * Компоненты цветов не знают и обращаются только к токенам: смена референса
+ * должна оставаться правкой этого блока. Разбор — в docs/design.md.
+ */
+:root {
+  --bg: #e9eff7;
+  --surface: #ffffff;
+  --surface-2: #f4f7fb;
+  --border: #e3eaf3;
+  --text: #16243f;
+  --text-dim: #8b95a7;
+
+  --brand: #2f80ed;
+  --brand-ink: #1f6ad4;
+  --brand-soft: #e6effd;
+
+  --cyan: #22c5dd;
+  --green: #43c98b;
+  --red: #e8483d;
+
+  /* Расход и доход. Цвета заданы ТЗ и с палитрой не меняются. */
+  --expense: var(--red);
+  --expense-soft: #fdeceb;
+  --income: var(--green);
+  --income-soft: #e6f8f0;
+
+  /* Превышение бюджета: это методика из ТЗ, а не оформление. */
+  --warn-10: #f2c94c;
+  --warn-25: #f2994a;
+  --warn-50: #e8483d;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(22 36 63 / 4%), 0 6px 20px rgb(22 36 63 / 5%);
+
+  --bar-width: 74px;
+  --header-height: 72px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--brand);
+}
+
+.boot {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-dim);
+}
+
+/* --- Оболочка --- */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--bar-width) 1fr;
+  height: 100%;
+}
+
+/* Бар белый, а не цветной: на референсе он сливается с карточками,
+   и цвет остаётся только у активного раздела. */
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.bar__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--green), var(--cyan) 55%, var(--brand));
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.bar__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bar__link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.bar__link--active {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* Синяя полоска у активного раздела, как на референсе */
+.bar__link--active::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  width: 3px;
+  height: 26px;
+  border-radius: 0 3px 3px 0;
+  background: var(--brand);
+}
+
+.bar__spacer {
+  flex: 1;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+}
+
+/* --- Шапка --- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: var(--header-height);
+  padding: 0 22px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.header__stats {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.stat {
+  padding: 7px 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.stat__label {
+  display: block;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.stat__value {
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Две главные кнопки из ТЗ: плюс и минус, без слов. Регистрация расхода
+ * и дохода — самое частое действие, поэтому они всегда на виду.
+ */
+.header__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.round:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.round:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.round--expense {
+  border-color: var(--expense);
+  background: var(--expense-soft);
+  color: var(--expense);
+}
+
+.round--income {
+  border-color: var(--income);
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.page {
+  flex: 1;
+  padding: 22px;
+}
+
+.placeholder {
+  max-width: 720px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.placeholder h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.placeholder p {
+  margin: 0 0 6px;
+  color: var(--text-dim);
+}
+
+/* --- Вход и регистрация --- */
+
+.gate {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.gate__card {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.gate__title {
+  margin: 0 0 4px;
+  font-size: 21px;
+}
+
+.gate__hint {
+  margin: 0 0 18px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  background: var(--surface-2);
+}
+
+.field input:focus {
+  outline: 3px solid var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--brand-ink);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.error {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  background: var(--expense-soft);
+  border-radius: var(--radius-sm);
+  color: var(--expense);
+  font-size: 13px;
+}
+
+.gate__switch {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.gate__register {
+  display: block;
+  margin-top: 10px;
+  padding: 11px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-sm);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.gate__register:hover, .gate__register:focus-visible { background: var(--brand-soft); }
+
+.pin-gate { text-align: center; }
+.pin-gate img { border-radius: 14px; }
+.pin-gate h1 { margin: 8px 0 22px; }
+.pin-field span, .pin-note { color: #53647b; font-size: 14px; }
+.pin-field input { font-size: 23px; letter-spacing: .6em; text-align: center; padding-left: 1em; }
+.pin-form { padding: 16px 18px 4px; border-top: 1px solid var(--border); }
+.pin-link {
+  display: block; width: 100%; padding: 13px 8px; border: 0; background: transparent;
+  color: var(--brand-ink); margin-top: 6px; overflow-wrap: anywhere;
+}
+.pin-switch { flex: none; width: 46px; border-radius: 20px; padding: 3px; background: #8997aa; }
+.pin-switch::before { content: ''; display: block; height: 20px; width: 20px; border-radius: 50%; background: #fff; }
+[aria-checked="true"] .pin-switch { background: var(--brand-ink); }
+[aria-checked="true"] .pin-switch::before { transform: translateX(20px); }
+
+.android-release {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  background: var(--brand-soft);
+  color: var(--text);
+}
+.android-release button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--brand-ink);
+  color: white;
+}
+.android-release div { width: 100%; }
+.android-release input { width: 100%; margin-top: 6px; }
+
+/* --- Телефон --- */
+
+@media (max-width: 720px) {
+  :root {
+    --bar-width: 0px;
+  }
+
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .main {
+    grid-row: 1;
+  }
+
+  /* На узком экране бар из вертикального становится нижней лентой */
+  .bar {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+    padding: 6px 4px;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .bar__mark,
+  .bar__spacer {
+    display: none;
+  }
+
+  /* Полоска активного раздела переезжает наверх вместе с баром */
+  .bar__link--active::before {
+    left: auto;
+    top: -6px;
+    width: 26px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .header__title {
+    font-size: 17px;
+  }
+
+  .page {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,72 @@
+# Имя проекта задано явно и менять его нельзя.
+#
+# Имя из папки app может совпасть с другим проектом на том же компьютере.
+# Отдельное имя сохраняет независимые контейнеры и тома PostgreSQL.
+name: money-save
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: msv-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-money}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-money}
+      POSTGRES_DB: ${POSTGRES_DB:-moneysave}
+    # Доступ к базе только с компьютера, на котором запущен Docker.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5436}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-money} -d ${POSTGRES_DB:-moneysave}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Полный стек поднимается отдельно: docker compose --profile app up -d
+  # В разработке достаточно `npm run db:up` (только контейнер db) + `npm run dev`.
+  #
+  # Для HTTPS перед локальными контейнерами используется обратный прокси.
+  server:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: msv-server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-money}:${POSTGRES_PASSWORD:-money}@db:5432/${POSTGRES_DB:-moneysave}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET обязателен}
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8082}
+      ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL:-15m}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-30}
+      # Ключ нейросети вписывает владелец копии программы. Пустой ключ —
+      # штатное состояние: экраны ассистента просто не показываются.
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      AI_MODEL: ${AI_MODEL:-deepseek-flash}
+      # На публичном сервере вход по паролю должен быть включён.
+      PASSWORD_LOGIN: ${PASSWORD_LOGIN:-on}
+    ports:
+      - "127.0.0.1:3200:3000"
+
+  client:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    container_name: msv-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "127.0.0.1:8082:80"
+
+volumes:
+  pgdata:

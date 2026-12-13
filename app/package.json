@@ -1,0 +1,45 @@
+{
+  "name": "money-save",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Money-Save — планирование и учёт личных финансов",
+  "workspaces": [
+    "packages/*",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "predev": "npm run build:shared",
+    "dev": "concurrently -n shared,server,client -c magenta,cyan,green \"npm:dev:shared\" \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:shared": "npm run dev -w @msave/shared",
+    "dev:server": "npm run dev -w @msave/server",
+    "dev:client": "npm run dev -w @msave/client",
+    "build:shared": "npm run build -w @msave/shared",
+    "build": "npm run build:shared && npm run build -w @msave/server && npm run build -w @msave/client",
+    "migrate": "npm run migrate -w @msave/server",
+    "test": "npm run test -w @msave/server",
+    "typecheck": "npm run typecheck -w @msave/shared && npm run typecheck -w @msave/server && npm run typecheck -w @msave/client",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d db",
+    "e2e": "node e2e/scenario.mjs",
+    "e2e:api": "node e2e/api.mjs",
+    "sber:trial": "tsx e2e/sber-api.ts",
+    "readme:images": "node e2e/master-money.mjs --readme && node e2e/banks.mjs --readme",
+    "demo": "node e2e/preview-money.mjs --release",
+    "stack:test": "node e2e/stack.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "playwright": "^1.63.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.21.5": true
+  }
+}

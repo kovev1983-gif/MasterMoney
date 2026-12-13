@@ -1,0 +1,227 @@
+.mobile-entry { align-self: center; padding: 9px; display: grid; place-items: center; color: var(--brand-ink); }
+.pocket {
+  width: 100%; max-width: 520px; min-height: 100%; min-height: 100dvh; margin: auto;
+  color: var(--text); background: var(--surface-2); padding-top: env(safe-area-inset-top);
+  box-shadow: var(--shadow); display: flex; flex-direction: column;
+  font-variant-numeric: tabular-nums; overflow-x: clip;
+}
+.pocket-brand {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 3px clamp(12px, 4vw, 20px);
+}
+.pocket-wordmark {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px;
+  font-size: 16px; font-weight: 740; letter-spacing: -.5px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+}
+.pocket-wordmark img { width: 24px; height: 24px; border-radius: 7px; }
+.pocket-install {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  background: none; border: 0; color: var(--brand-ink); font-size: 13px; font-weight: 600;
+}
+.pocket-install svg { width: 17px; }
+@media (max-width: 360px) { .pocket-install svg { display: none; } }
+.pocket-help { background: var(--surface); margin: 12px 20px 0; padding: 16px; border-radius: var(--radius-sm); }
+.pocket-help p { margin: 6px 0 0; }
+@media (display-mode: standalone) { .pocket-install { display: none; } }
+.pocket-content { flex: 1; padding: 12px clamp(16px, 5vw, 28px) 20px; }
+.pocket-settings-title { margin: 0 0 16px; font-size: clamp(28px, 7vw, 36px); letter-spacing: -.045em; line-height: 1.2; }
+.pocket-amount {
+  position: relative; isolation: isolate; overflow: hidden; padding: 22px 24px 15px;
+  border-radius: 21px; background: linear-gradient(115deg, #15365b, #19597d);
+  color: #fff; box-shadow: 0 6px 16px rgb(22 36 63 / 10%);
+}
+.pocket-amount::before {
+  content: ''; pointer-events: none; position: absolute; z-index: -1; width: 230px; height: 230px;
+  right: -120px; top: -100px; border-radius: 50%;
+  border: 1px solid #ffffff29; box-shadow: 0 0 0 15px #ffffff09, 0 0 0 32px #ffffff08, 0 0 0 49px #ffffff06;
+}
+.pocket-amount label, .pocket-total h2 { font-size: 15px; font-weight: 570; color: #e5f3ff; margin: 0; }
+.pocket-currency { display: flex; gap: 12px; align-items: baseline; margin: 4px 0 18px; border-bottom: 1px solid #ffffff59; }
+.pocket-currency:focus-within { border-color: #fff; }
+.pocket-currency input, .pocket-total > strong {
+  font: inherit; font-weight: 650; font-size: clamp(37px, 9vw, 51px); line-height: 1.3; letter-spacing: -.045em;
+}
+.pocket-currency input { width: 100%; min-width: 0; padding: 0 0 4px; color: white; background: none; border: 0; outline: none; }
+.pocket-currency input::placeholder { color: #f4faff; opacity: .8; }
+.pocket-currency span { font-size: 31px; color: #c6e6f4; }
+.pocket-stamp { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #dbedf5; font-size: 13px; }
+.pocket-stamp strong { color: white; }
+.pocket-categories { min-width: 0; border: 0; margin: 26px 0; padding: 0; }
+.pocket-categories legend, .pocket-breakdown h2 { margin: 0 0 12px; padding: 0; font-size: 18px; font-weight: 650; }
+.pocket-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pocket-first label { display: block; margin-bottom: 6px; }
+.pocket-first div { display: flex; gap: 8px; }
+.pocket-first input, .pocket-first button { font: inherit; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.pocket-first input { flex: 1; min-width: 0; font-size: 16px; }
+.pocket-chips button {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; min-height: 46px; max-width: 100%;
+  overflow-wrap: anywhere; border: 1px solid var(--border); background: var(--surface); border-radius: 14px;
+}
+.pocket-chips button[aria-pressed="true"] { color: #154d94; background: var(--brand-soft); border-color: #8bb5ee; }
+.pocket-save {
+  display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; border-radius: 14px;
+  padding: 14px 18px; min-height: 52px; background: var(--brand-ink); color: white; font-size: 16px; font-weight: 650;
+}
+.pocket-save:disabled { background: #dce5ef; color: #52647b; cursor: default; }
+.pocket-save span { font-size: 20px; }
+.pocket-receipt:not(:empty) { margin-top: 14px; background: var(--income-soft); color: #186443; padding: 12px 15px; border-radius: 12px; }
+.pocket-error { color: #a72f29; }
+.pocket-total > strong { display: block; margin: 4px 0 12px; overflow-wrap: anywhere; }
+.pocket-dashboard progress { appearance: none; display: block; width: 100%; height: 6px; border: 0; border-radius: 6px; overflow: hidden; background: var(--bg); color: var(--cyan); }
+.pocket-dashboard progress::-webkit-progress-bar { background: var(--bg); }
+.pocket-dashboard progress::-webkit-progress-value { background: var(--cyan); }
+.pocket-dashboard progress::-moz-progress-bar { background: var(--cyan); }
+.pocket-total .pocket-stamp { flex-wrap: wrap; }
+.pocket-metrics progress { margin: 8px 0 4px; }
+.pocket-metrics { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 12px 0 24px; }
+.pocket-metrics > div, .pocket-breakdown { background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 16px; }
+.pocket-metrics dt { font-size: 13px; color: #58677c; }
+.pocket-metrics dd { margin: 6px 0 0; font-size: 20px; font-weight: 650; overflow-wrap: anywhere; }
+.pocket-metrics dd small { display: block; color: #536775; font-size: 12px; font-weight: 400; }
+.pocket-breakdown ul { list-style: none; margin: 0; padding: 0; }
+.pocket-breakdown li + li { margin-top: 15px; }
+.pocket-breakdown li div { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; overflow-wrap: anywhere; }
+.pocket-breakdown p { margin: 0; color: #58677c; }
+.pocket-nav {
+  position: sticky; bottom: 0; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border); background: var(--surface);
+}
+.pocket-nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 48px;
+  color: #546478; text-decoration: none; font-size: clamp(11px, 3vw, 13px); font-weight: 600; border-radius: 12px;
+}
+.pocket-nav a.active, .pocket-nav a[aria-current="page"] { color: var(--brand-ink); background: var(--brand-soft); }
+.pocket-content, .pocket .assistant__talk { min-width: 0; }
+.pocket-fields { padding: 0; margin: 16px 0; border: 0; min-width: 0; }
+/* Внутренняя сетка fieldset не должна расти до ширины ленты или поля ввода. */
+.pocket-detail, .pocket-detail label { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 7px; }
+.pocket-detail { gap: 12px; }
+.pocket-detail > div { min-width: 0; }
+.pocket-detail select, .pocket-detail textarea { min-width: 0; max-width: 100%; }
+.pocket-detail textarea { resize: vertical; }
+.pocket-detail select, .pocket-detail textarea, .pocket-dashboard-tools input {
+  width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 9px; font: inherit; background: var(--surface);
+}
+.pocket-kind { margin-bottom: 12px; }
+.pocket-kind button { flex: 1; }
+.date-caption, .date-controls, .pocket-dashboard-tools { display: flex; align-items: center; gap: 8px; }
+.date-caption, .pocket-dashboard-tools { justify-content: space-between; margin: 0 0 10px; }
+.date-caption { flex-wrap: wrap; }
+.date-rail { position: relative; display: flex; overflow-x: auto; gap: 5px; scrollbar-width: thin; min-width: 0; flex: 1; }
+.date-rail, .person-rail { overscroll-behavior-x: contain; }
+.date-rail button, .date-calendar { flex: none; width: 48px; height: 52px; display: grid; place-content: center; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; }
+.date-rail small { font-size: 10px; }
+.date-rail button[aria-pressed=true] { color: white; background: var(--brand-ink); }
+.date-calendar { position: relative; overflow: hidden; color: var(--brand-ink); }
+.date-calendar svg, .pocket-nav svg { width: 21px; height: 21px; }
+.date-calendar input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.date-calendar:focus-within { outline: 2px solid var(--brand); }
+.date-today { margin-top: 6px; background: transparent; color: var(--brand-ink); border: 0; padding: 6px 0; }
+.pocket .segmented { flex-wrap: wrap; }
+.pocket .budgets__switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.pocket .budgets__switch button { min-height: 40px; }
+.pocket .budgets__switch .segmented__on { background: var(--surface); }
+.pocket .budgets__add {
+  display: flex; align-items: center; gap: 6px; margin: 0 0 3px auto; min-height: 44px;
+  padding: 0 6px; border: 0; color: var(--brand-ink); background: transparent;
+}
+.pocket .budgets__add:hover, .pocket .budgets__add:focus-visible { background: var(--brand-soft); }
+.pocket .budgets__add svg { width: 17px; height: 17px; }
+.pocket .budgets__section .cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pocket .bcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 6px; padding: 8px 10px; }
+.pocket .bcard__head { align-self: center; flex-wrap: wrap; gap: 1px 8px; overflow-wrap: anywhere; }
+.pocket .bcard__amount { font-size: 16px; }
+.pocket .bcard > p { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.pocket .bcard__rule, .pocket .bcard__total { color: #58677c; }
+.pocket .bcard__actions { grid-area: 1 / 2; gap: 4px; margin-top: 0; align-self: start; }
+.pocket .bcard__icon {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--border); border-radius: 9px; background: transparent; color: var(--brand-ink);
+}
+.pocket .bcard__icon--delete { color: #9d4347; }
+.pocket .bcard__icon:hover, .pocket .bcard__icon:focus-visible { color: var(--text); background: var(--surface-2); }
+.pocket .assistant { display: flex; flex-direction: column; }
+.pocket .assistant__talk, .pocket .assistant__chats { width: 100%; }
+.pocket .assistant__list { max-height: 10em; overflow: auto; }
+.pocket-breakdown + .pocket-breakdown { margin-top: 12px; }
+.brand-settings, .settings-icon, .person-open { display: grid; place-items: center; color: var(--brand-ink); }
+.brand-settings { width: 44px; height: 44px; margin-left: auto; border-radius: 12px; }
+.brand-settings.active { background: var(--brand-soft); }
+.mobile-settings .settings-caption { margin: 18px 3px 8px; text-transform: uppercase; font-size: 11px; line-height: 16px; letter-spacing: .6px; color: #566779; }
+.settings-group { border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.settings-row { display: flex; align-items: center; gap: 12px; padding: 15px 14px; width: 100%; min-height: 70px; text-decoration: none; color: var(--text); background: var(--surface); border: 0; text-align: left; }
+.settings-row + .settings-row { border-top: 1px solid var(--border); }
+.settings-row strong { flex: 1; font-size: 15px; }
+.settings-row[aria-pressed=true], .settings-row:hover { color: var(--brand-ink); background: var(--brand-soft); }
+.settings-icon { width: 40px; height: 40px; background: var(--surface-2); border-radius: 12px; }
+.settings-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-ink); }
+.person-picker { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; min-width: 0; }
+.person-open { flex: 0 0 48px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.person-rail { flex: 1; display: flex; gap: 6px; overflow-x: auto; min-width: 0; }
+.person-choice { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 7px; min-height: 50px; max-width: 230px; overflow-wrap: anywhere; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.person-choice[aria-pressed=true] { background: var(--brand-soft); color: var(--brand-ink); border-color: #8bb5ee; }
+.person-choice small { display: block; font-size: 11px; }
+.person-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; overflow: hidden; background: #dce8f7; color: #24558b; }
+.person-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.person-list { display: grid; gap: 8px; }
+.pocket-chat { height: 100dvh; }
+.pocket-chat .pocket-content { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 14px 10px; }
+.pocket-chat .assistant { flex: 1; min-height: 0; gap: 7px; position: relative; }
+.chat-actions { display: flex; justify-content: flex-end; gap: 6px; width: 100%; }
+.chat-actions button { border: 0; background: var(--surface); color: var(--brand-ink); border-radius: 18px; padding: 9px 13px; min-height: 40px; font-weight: 600; }
+.pocket-chat .assistant__chats { position: absolute; top: 44px; z-index: 3; border-radius: 20px; box-shadow: var(--shadow); }
+.pocket-chat .assistant__list { max-height: 36dvh; }
+.pocket-chat .assistant__talk { flex: 1; min-height: 0; gap: 8px; border-radius: 24px; padding: 14px; overflow: auto; }
+.pocket-chat .assistant__head { flex-shrink: 0; }
+.pocket-chat .assistant__presets button { border-radius: 18px; white-space: normal; }
+.pocket-chat .assistant__messages { max-height: none; min-height: 50px; overscroll-behavior: contain; }
+.pocket-chat .msg { border-radius: 20px; padding: 12px 15px; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.pocket-chat .assistant__input { padding: 5px; align-items: center; background: var(--surface-2); border-radius: 20px; }
+.pocket-chat .assistant__input textarea { min-width: 0; border: 0; background: transparent; padding: 7px; font: inherit; resize: none; }
+.pocket-chat .assistant__input button { border-radius: 16px; min-height: 42px; }
+.pocket-chat .pocket-nav { flex-shrink: 0; }
+.wallpaper, .pocket-chat .assistant__messages {
+  background-color: var(--paper-color, #f4f7fb); background-image: var(--paper-image, none);
+  background-size: var(--paper-size, auto); background-repeat: repeat, no-repeat, no-repeat; background-position: center;
+}
+.pocket-chat .assistant__messages { border-radius: 14px; padding: 12px; }
+.pocket-receipt:not(:empty) { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.receipt-edit { flex: 0 0 44px; height: 44px; color: #185f42; border: 1px solid #28845b63; border-radius: 12px; background: transparent; display: grid; place-items: center; }
+.tab-settings-link { flex: 1; display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; font-weight: 600; min-height: 44px; }
+.tab-switch { appearance: none; width: 45px; height: 27px; border: 1px solid #778899; background: #a3afbb; border-radius: 20px; cursor: pointer; }
+.tab-switch::before { content: ''; display: block; width: 21px; height: 21px; margin: 2px; border-radius: 50%; background: white; }
+.tab-switch:checked { background: var(--brand-ink); }
+.tab-switch:checked::before { transform: translateX(17px); }
+.appearance { border: 0; margin: 0; padding: 16px; display: grid; gap: 14px; min-width: 0; background: var(--surface); border-radius: 15px; }
+.appearance-preview { height: 110px; border-radius: 12px; border: 1px solid var(--border); }
+.color-swatches,.appearance-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.color-swatches button { height: 36px; width: 36px; border-radius: 50%; border: 1px solid #55667744; color: #273f52; }
+.color-swatches button[aria-pressed=true] { outline: 2px solid var(--brand-ink); outline-offset: 1px; }
+.file-choice { position: relative; overflow: hidden; }
+.file-choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-choice:focus-within { outline: 2px solid var(--brand); }
+.expense-register { max-width: 840px; }
+.register-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 14px; }
+.register-filters .field { flex: 1 1 155px; margin: 0; min-width: 0; }
+.register-list { border-radius: 15px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.register-row { display: flex; align-items: center; width: 100%; gap: 10px; padding: 14px; text-align: left; color: var(--text); background: var(--surface); border: 0; min-height: 64px; }
+.register-row:hover { background: var(--brand-soft); }
+.register-row + .register-row { border-top: 1px solid var(--border); }
+.register-detail { min-width: 0; flex: 1; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.register-detail small,.register-detail > span { color: var(--text-dim); }
+.register-detail > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.register-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); }
+.register-edit { border: 0; padding: 0; margin: 0; min-width: 0; }
+.distribution-option { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+.period-control { display: flex; gap: 7px; align-items: stretch; min-width: 0; margin-bottom: 14px; }
+.period-pick { flex: none; position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px 9px; font-size: 12px; }
+.period-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.period-pick:focus-within { outline: 2px solid var(--brand); }
+.period-rail { min-width: 0; flex: 1; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; overflow-anchor: none; }
+.period-rail button { flex: none; display: grid; place-content: center; min-height: 52px; max-width: 126px; padding: 5px 12px; border-radius: 11px; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 13px; }
+.period-rail button[aria-pressed=true] { background: var(--brand-ink); color: white; }
+.period-rail .period-month { box-sizing: border-box; width: 54px; height: 54px; padding: 3px; align-content: center; gap: 2px; }
+.period-month small { font-size: 11px; }
