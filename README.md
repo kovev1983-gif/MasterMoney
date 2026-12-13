@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://money-save-pro.ru/"><strong>Open the website</strong></a> ·
   <a href="https://money-save-pro.ru/mobile/"><strong>Mobile web</strong></a> ·
-  <a href="https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.0/MasterMoney-demo.html"><strong>Try the offline dashboard</strong></a> ·
+  <a href="https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney-demo.html"><strong>Try the offline dashboard</strong></a> ·
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/latest/download/MasterMoney.apk"><strong>Download for Android</strong></a>
 </p>
 
@@ -32,7 +32,7 @@ In this example, you carried $4,360 over from November. By December 13, you’ve
 
 The dashboard shows both numbers. Switch to **Spending pace** to see where you’ll finish the month if you keep spending at the same rate.
 
-> The examples and screenshots use fictional amounts in US dollars. MasterMoney 0.6.0 does not support USD accounts or currency conversion.
+> The examples and screenshots use fictional amounts in US dollars. MasterMoney 0.6.1 does not support USD accounts or currency conversion.
 
 <p align="center">
   <a href="docs/images/en/dashboard.png"><img src="docs/images/en/dashboard.png" width="31%" alt="Dashboard showing a $6,981 cash balance and $4,311 left in the December budget"></a>
@@ -44,11 +44,11 @@ Select any screenshot to enlarge it. [View the original Russian screenshots](htt
 
 ## Get started
 
-- **Explore the dashboard.** [Download the offline demo](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.0/MasterMoney-demo.html) and open the HTML file in a browser. Use the button next to the logo to switch languages, then try **Spending pace** or **Limits**. The demo comes with its own sample data and needs no login or bank access.
+- **Explore the dashboard.** [Download the offline demo](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney-demo.html) and open the HTML file in a browser. Use the button next to the logo to switch languages, then try **Spending pace** or **Limits**. The demo comes with its own sample data and needs no login or bank access.
 - **Use a browser.** Open [the website](https://money-save-pro.ru/) or [the mobile interface](https://money-save-pro.ru/mobile/). You can add the mobile page to your home screen.
 - **Use Android.** Download [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/latest/download/MasterMoney.apk) for Android 8 or later. The app loads the web interface from the configured server. Use the same account on the phone and in the browser to share your ledger.
 
-> **[MasterMoney 0.6.0](https://github.com/kovev1983-gif/MasterMoney/releases/tag/v0.6.0)** adds English and Russian to the web and Android apps. Existing Android users can install the signed update over the previous version.
+> **[MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/tag/v0.6.1)** updates the app icon on Android and web shortcuts. Look for the white and gold M above a wallet and the word *money*. Install the signed APK over your current version to keep your settings.
 
 Choose **English** or **Russian** at sign-in. To switch later, open **Profile → App language** on desktop or **Settings → App language** on mobile. Your choice follows your account.
 

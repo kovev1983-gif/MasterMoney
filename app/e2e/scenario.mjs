@@ -102,6 +102,26 @@ page.on('requestfailed', (req) => {
 try {
   step('Вход');
   await page.goto(CLIENT, { waitUntil: 'networkidle' });
+  const icons = await page.evaluate(async () => {
+    const manifest = await (await fetch(document.querySelector('link[rel="manifest"]').href)).json();
+    const mark = await (await fetch(document.querySelector('link[rel="icon"]').href)).text();
+    const sizes = await Promise.all([
+      { src: document.querySelector('link[rel="apple-touch-icon"]').href, sizes: '180x180' },
+      ...manifest.icons,
+    ].map(async ({ src, sizes }) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      return sizes === image.naturalWidth + 'x' + image.naturalHeight;
+    }));
+    return {
+      branded: mark.includes('id="wallet"') && mark.includes('id="money"'),
+      maskable: manifest.icons.some(i => i.purpose === 'maskable' && i.sizes === '512x512'),
+      valid: sizes.every(Boolean),
+    };
+  });
+  check('Знак MasterMoney с кошельком и подписью', icons.branded);
+  check('Адаптивный ярлык и размеры иконок', icons.maskable && icons.valid);
   // Вход по паролю может быть выключен (PASSWORD_LOGIN=off): тогда программа
   // открывается сразу, а шаги входа и выхода проверяются по-другому.
   await page.waitForFunction(

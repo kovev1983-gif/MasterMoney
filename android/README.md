@@ -1,8 +1,8 @@
 # MasterMoney для Android
 
-[Скачать MasterMoney 0.6.0](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.0/MasterMoney.apk). В разделе **Настройки → Язык приложения** выберите **Русский** или **English**. Для компьютера эта настройка находится в личном кабинете. Выбор хранится в профиле. Интерфейс можно переключить уже на странице входа. В обеих версиях суммы указаны в рублях.
+[Скачать MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk). В разделе **Настройки → Язык приложения** выберите **Русский** или **English**. Для компьютера эта настройка находится в личном кабинете. Выбор хранится в профиле. Интерфейс можно переключить уже на странице входа. В обеих версиях суммы указаны в рублях.
 
-[Download MasterMoney 0.6.0](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.0/MasterMoney.apk). Select **English** or **Русский** on the sign-in screen, then use **Settings → App language** on mobile or **Profile → App language** on desktop. Your account keeps the preference across devices. [Setup guide and notification privacy](../README.md#review-bank-notifications-on-android).
+[Download MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk). Select **English** or **Русский** on the sign-in screen, then use **Settings → App language** on mobile or **Profile → App language** on desktop. Your account keeps the preference across devices. [Setup guide and notification privacy](../README.md#review-bank-notifications-on-android).
 
 В [MasterMoney 0.5.0](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.5.0/MasterMoney.apk) добавлена поддержка импорта операций из уведомлений. Интерфейс загружается с выбранного сервера. Для работы раздела «Банки» нужны и эта версия APK, и обновлённый интерфейс на сервере. Приложению нужен Android 8 или новее и актуальный Android System WebView.
 
@@ -23,7 +23,7 @@
 
 ## Первая проверка по USB
 
-Соберите приложение или сохраните [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.0/MasterMoney.apk) как `android/releases/MasterMoney-0.6.0.apk`. Скрипт ищет ADB по переменным окружения `ADB`, `ANDROID_HOME` и `ANDROID_SDK_ROOT`, в стандартном каталоге Android Studio или в PATH. Нестандартный путь к корню Android SDK можно записать одной строкой в локальный файл `android/sdk.local`.
+Соберите приложение или сохраните [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk) как `android/releases/MasterMoney-0.6.1.apk`. Скрипт ищет ADB по переменным окружения `ADB`, `ANDROID_HOME` и `ANDROID_SDK_ROOT`, в стандартном каталоге Android Studio или в PATH. Нестандартный путь к корню Android SDK можно записать одной строкой в локальный файл `android/sdk.local`.
 
 1. Откройте MasterMoney на компьютере по адресу `http://localhost:8082`.
 2. В параметрах разработчика на телефоне включите отладку по USB. Подключите кабель с передачей данных и подтвердите разрешение для этого компьютера.

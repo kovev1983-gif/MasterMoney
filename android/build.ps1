@@ -38,8 +38,7 @@ New-Item -ItemType Directory -Path $stage, $outDir, $signing -Force | Out-Null
 Push-Location -LiteralPath $stage
 try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'res') -Destination res -Recurse
-    New-Item -ItemType Directory -Path res/drawable-nodpi, classes, dex | Out-Null
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../app/client/public/app-icons/wallet-192.png') -Destination res/drawable-nodpi/wallet.png
+    New-Item -ItemType Directory -Path classes, dex | Out-Null
     Copy-Item -LiteralPath $manifest -Destination AndroidManifest.xml
     Run $aapt @('compile', '--dir', 'res', '-o', 'res.zip')
     Run $aapt @('link', '-I', $AndroidJar, '--manifest', 'AndroidManifest.xml', '-o', 'unsigned.apk', 'res.zip')
