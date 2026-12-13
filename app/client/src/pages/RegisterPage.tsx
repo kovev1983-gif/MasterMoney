@@ -1,3 +1,5 @@
+import { LanguagePicker } from '../shared/i18n/LanguagePicker.tsx';
+import { tr } from '../shared/i18n/index.ts';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { authApi } from '../shared/api/client.ts';
@@ -28,7 +30,7 @@ export function RegisterPage() {
       .catch(() => setOpen(false));
   }, []);
 
-  if (loading || open === null) return <div className="boot">Загружаем…</div>;
+  if (loading || open === null) return <div className="boot">{tr("Загружаем…")}</div>;
   if (user) return <Navigate to={destination} replace />;
   if (!open) return <Navigate to="/login" replace state={location.state} />;
 
@@ -43,7 +45,7 @@ export function RegisterPage() {
       await register(form);
       navigate(destination, { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Не удалось зарегистрироваться');
+      setError(err instanceof Error ? err.message : tr("Не удалось зарегистрироваться"));
     } finally {
       setBusy(false);
     }
@@ -53,28 +55,29 @@ export function RegisterPage() {
     <div className="gate">
       <form className="gate__card" onSubmit={submit}>
         <img className="mm-logo" src="/app-icons/master-money.svg" alt="MasterMoney"/>
-        <h1 className="gate__title">Регистрация</h1>
-        <p className="gate__hint">Создайте личный бюджет для телефона и компьютера.</p>
+        <h1 className="gate__title">{tr("Регистрация")}</h1>
+        <p className="gate__hint">{tr("Создайте личный бюджет для телефона и компьютера.")}</p>
+        <LanguagePicker guest />
 
         {error && <p className="error">{error}</p>}
 
         <label className="field">
-          <span>Логин</span>
+          <span>{tr("Логин")}</span>
           <input value={form.login} onChange={set('login')} autoComplete="username" autoFocus />
         </label>
 
         <label className="field">
-          <span>Как к вам обращаться</span>
+          <span>{tr("Как к вам обращаться")}</span>
           <input value={form.name} onChange={set('name')} autoComplete="name" />
         </label>
 
         <label className="field">
-          <span>Почта</span>
+          <span>{tr("Почта")}</span>
           <input type="email" value={form.email} onChange={set('email')} autoComplete="email" />
         </label>
 
         <label className="field">
-          <span>Пароль</span>
+          <span>{tr("Пароль")}</span>
           <input
             type="password"
             value={form.password}
@@ -84,7 +87,7 @@ export function RegisterPage() {
         </label>
 
         <label className="field">
-          <span>Пароль ещё раз</span>
+          <span>{tr("Пароль ещё раз")}</span>
           <input
             type="password"
             value={form.passwordRepeat}
@@ -94,11 +97,11 @@ export function RegisterPage() {
         </label>
 
         <button className="submit" type="submit" disabled={busy}>
-          {busy ? 'Создаём аккаунт…' : 'Зарегистрироваться'}
+          {busy ? tr("Создаём аккаунт…") : tr("Зарегистрироваться")}
         </button>
 
         <p className="gate__switch">
-          Уже есть учётная запись? <Link to="/login" state={location.state}>Войти</Link>
+          {tr("Уже есть учётная запись?")} <Link to="/login" state={location.state}>{tr("Войти")}</Link>
         </p>
       </form>
     </div>

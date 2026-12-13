@@ -1,3 +1,4 @@
+import { tr, systemText } from '../shared/i18n/index.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { AiConversation, AiMessage } from '@msave/shared';
 import { ApiRequestError } from '../shared/api/client.ts';
@@ -81,7 +82,7 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
       setChats(remaining);
       if (current === id) selectChat(remaining[0]?.id ?? null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось удалить разговор.');
+      setError(e instanceof Error ? e.message : tr("Не удалось удалить разговор."));
     } finally {
       setBusy(false);
     }
@@ -105,8 +106,8 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
         setThread({ id: details.conversationId, messages: [...messages, details.question] });
         saved = true;
       }
-      const notice = e instanceof Error ? e.message : 'Ассистент не ответил.';
-      setError(saved ? `Вопрос сохранён в истории. ${notice}` : notice);
+      const notice = e instanceof Error ? e.message : tr("Ассистент не ответил.");
+      setError(saved ? tr("Вопрос сохранён в истории. {0}", notice) : notice);
     } finally {
       setPending(null);
       if (saved && body.prompt) setDraft('');
@@ -116,20 +117,20 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
     }
   }
 
-  const name = status?.assistantName ?? 'Ассистент';
+  const name = status?.assistantName ? systemText(status.assistantName) : tr("Ассистент");
   const topic = chats?.find(chat => chat.id === current)?.title
-    ?? (current ? 'Переписка' : chats?.length ? 'Новый чат' : 'Первый вопрос');
+    ?? (current ? tr("Переписка") : chats?.length ? tr("Новый чат") : tr("Первый вопрос"));
   const retryHistory = () => { setHistoryError(false); setHistoryAttempt(n => n + 1); };
   const historyNotice = historyError ? <p className="error">
-    <span>Не удалось загрузить историю.</span>{' '}
-    <button className="btn btn--ghost" type="button" onClick={retryHistory}>Повторить</button>
-  </p> : <p className="opform__empty">Загружаем историю…</p>;
+    <span>{tr("Не удалось загрузить историю.")}</span>{' '}
+    <button className="btn btn--ghost" type="button" onClick={retryHistory}>{tr("Повторить")}</button>
+  </p> : <p className="opform__empty">{tr("Загружаем историю…")}</p>;
 
   return (
     <div className="assistant">
       {mobile && <div className="chat-actions">
-        <button type="button" aria-expanded={historyOpen} onClick={() => setHistoryOpen(!historyOpen)}>История</button>
-        {current && <button type="button" disabled={busy} onClick={() => selectChat(null)}>＋ Новый чат</button>}
+        <button type="button" aria-expanded={historyOpen} onClick={() => setHistoryOpen(!historyOpen)}>{tr("История")}</button>
+        {current && <button type="button" disabled={busy} onClick={() => selectChat(null)}>{tr("＋ Новый чат")}</button>}
       </div>}
       {(!mobile || historyOpen) && <aside className="assistant__chats">
         {!mobile && current &&
@@ -139,11 +140,11 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
           disabled={busy}
           onClick={() => selectChat(null)}
         >
-          Новый чат
+          {tr("Новый чат")}
         </button>}
 
         {(chats === null || historyError) && historyNotice}
-        {chats?.length === 0 && !historyError && <p className="opform__empty">Разговоров пока нет.</p>}
+        {chats?.length === 0 && !historyError && <p className="opform__empty">{tr("Разговоров пока нет.")}</p>}
         <ul className="assistant__list">
           {chats?.map((c) => (
             <li key={c.id}>
@@ -156,14 +157,14 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
               >
                 <span className="assistant__chatTitle">{c.title}</span>
                 <span className="assistant__chatMeta">
-                  {c.messageCount ?? 0} сообщ. · {c.updatedAt.slice(0, 10)}
+                  {c.messageCount ?? 0} {tr("сообщ. ·")} {c.updatedAt.slice(0, 10)}
                 </span>
               </button>
               <button
                 type="button"
                 className="assistant__remove"
                 disabled={busy}
-                aria-label="Удалить разговор"
+                aria-label={tr("Удалить разговор")}
                 onClick={() => void removeChat(c.id)}
               >
                 ✕
@@ -176,21 +177,21 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
       <section className="assistant__talk">
         <header className="assistant__head">
           <span className="assistant__face">
-            {photo ? <img src={photo} alt="" /> : <span aria-hidden="true">{name === 'Жена' ? '👩' : '👨'}</span>}
+            {photo ? <img src={photo} alt="" /> : <span aria-hidden="true">{status?.assistantName === 'Жена' ? '👩' : '👨'}</span>}
             {/* Стандартный значок нейросети рядом с фотографией (ТЗ 39:20) */}
             <span className="assistant__spark" aria-hidden="true">✦</span>
           </span>
           <div>
             <span className="assistant__name">{name}</span>
             <span className="assistant__model">
-              {status?.configured ? status.model : status ? 'Чат временно недоступен' : 'Подключение…'}
+              {status?.configured ? status.model : status ? tr("Чат временно недоступен") : tr("Подключение…")}
             </span>
             {chats !== null && <span className="assistant__topic" title={topic}>{topic}</span>}
           </div>
         </header>
 
         {mobile && !historyOpen && chats === null && historyNotice}
-        {status?.configured && chats !== null && !current && <p className="opform__empty">Для ответа DeepSeek получает ваш вопрос и данные вашего бюджета.</p>}
+        {status?.configured && chats !== null && !current && <p className="opform__empty">{tr("Для ответа DeepSeek получает ваш вопрос и данные вашего бюджета.")}</p>}
 
         {(!mobile || (chats !== null && !current && !busy)) && <div className="assistant__presets">
           <button
@@ -199,7 +200,7 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
             disabled={!canAsk}
             onClick={() => void ask({ preset: 'recommendations' })}
           >
-            Рекомендации по расходам
+            {tr("Рекомендации по расходам")}
           </button>
           <button
             type="button"
@@ -207,46 +208,46 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
             disabled={!canAsk}
             onClick={() => void ask({ preset: 'report' })}
           >
-            Отчёт и прогноз
+            {tr("Отчёт и прогноз")}
           </button>
         </div>}
 
         {error && <p className="error" role="alert">{error}</p>}
 
-        <div className="assistant__messages" ref={log} role="log" aria-label="Переписка">
+        <div className="assistant__messages" ref={log} role="log" aria-label={tr("Переписка")}>
           {!current && !busy && !historyError && chats !== null && !error && <div className="mm-chat-start">
             <div aria-hidden="true">✦</div>
-            <strong>{status && !status.configured ? 'Пока чат недоступен' : 'Что посмотрим в бюджете?'}</strong>
+            <strong>{status && !status.configured ? tr("Пока чат недоступен") : tr("Что посмотрим в бюджете?")}</strong>
             {status && !status.configured ?
-              <p>Остаток, расходы и прогноз по категориям можно посмотреть в {mobile ? 'дашборде' : 'отчёте'}.</p>
-              : ['Где я рискую выйти за лимит?', 'Что изменилось в расходах за месяц?'].map(prompt =>
+              <p>{tr("Остаток, расходы и прогноз по категориям можно посмотреть в")} {mobile ? tr("дашборде") : tr("отчёте")}.</p>
+              : [tr("Где я рискую выйти за лимит?"), tr("Что изменилось в расходах за месяц?")].map(prompt =>
                 <button type="button" key={prompt} disabled={!canAsk} onClick={() => {setDraft(prompt); composer.current?.focus();}}>
                   {prompt}
                 </button>)}
           </div>}
           {loadingThread && (readError ? <p className="error">
-            Не удалось загрузить переписку.{' '}
+            {tr("Не удалось загрузить переписку.")}{' '}
             <button className="btn btn--ghost" type="button" onClick={() => {
               setReadError(false);
               setReadAttempt(n => n + 1);
-            }}>Повторить</button>
-          </p> : <p className="opform__empty">Загружаем переписку…</p>)}
+            }}>{tr("Повторить")}</button>
+          </p> : <p className="opform__empty">{tr("Загружаем переписку…")}</p>)}
           {messages.map((m) => (
             <div key={m.id} className={`msg msg--${m.role}`}>
               {m.content}
             </div>
           ))}
           {pending && <div className="msg msg--user">{pending}</div>}
-          {pending !== null && <div className="msg msg--assistant msg--thinking">{name} думает…</div>}
+          {pending !== null && <div className="msg msg--assistant msg--thinking">{name} {tr("думает…")}</div>}
         </div>
 
         <div className="assistant__input">
           <textarea
             ref={composer}
             rows={mobile ? 2 : 3}
-            aria-label="Ваш вопрос"
+            aria-label={tr("Ваш вопрос")}
             value={draft}
-            placeholder="Спросите что угодно про свои деньги"
+            placeholder={tr("Спросите что угодно про свои деньги")}
             disabled={!canAsk}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
@@ -261,7 +262,7 @@ export function AssistantPage({ mobile = false }: { mobile?: boolean }) {
             disabled={!canAsk || !draft.trim()}
             onClick={() => void ask({ prompt: draft.trim() })}
           >
-            {mobile ? 'Отправить' : 'Спросить'}
+            {mobile ? tr("Отправить") : tr("Спросить")}
           </button>
         </div>
       </section>

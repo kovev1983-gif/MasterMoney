@@ -28,7 +28,7 @@ $manifest = Join-Path $PSScriptRoot 'AndroidManifest.xml'
 $metadata = ([xml](Get-Content -LiteralPath $manifest -Raw)).manifest
 $version = $metadata.versionName
 $outDir = Join-Path $PSScriptRoot 'releases'
-$output = Join-Path $outDir "Money-Save-$version.apk"
+$output = Join-Path $outDir "MasterMoney-$version.apk"
 $signing = Join-Path $env:LOCALAPPDATA 'Money-Save/AndroidSigning'
 $store = Join-Path $signing 'money-save.p12'
 $credential = Join-Path $signing 'password.dpapi'
@@ -61,7 +61,7 @@ try {
     $env:MSAVE_SIGNING_PASS = [Net.NetworkCredential]::new('', $secret).Password
     if (!(Test-Path -LiteralPath $store)) {
         Run $keytool @('-genkeypair','-storetype','PKCS12','-keystore','new.p12','-alias','money-save',
-            '-dname','CN=Money-Save Android','-keyalg','RSA','-keysize','3072','-validity','10000',
+            '-dname','CN=MasterMoney Android','-keyalg','RSA','-keysize','3072','-validity','10000',
             '-storepass:env','MSAVE_SIGNING_PASS','-keypass:env','MSAVE_SIGNING_PASS')
         [IO.File]::Copy((Join-Path $stage 'new.p12'), $store, $false)
     }

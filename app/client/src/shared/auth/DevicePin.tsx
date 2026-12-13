@@ -1,3 +1,4 @@
+import { tr } from '../i18n/index.ts';
 import { useState } from 'react';
 import { ApiRequestError } from '../api/client.ts';
 
@@ -31,7 +32,7 @@ export function PinGate({ unlock, signOut }: {
       await action();
     } catch (e) {
       setPin('');
-      setError(e instanceof ApiRequestError ? e.message : 'Проверьте соединение и повторите попытку.');
+      setError(e instanceof ApiRequestError ? e.message : tr("Проверьте соединение и повторите попытку."));
     } finally {
       setBusy(false);
     }
@@ -43,11 +44,11 @@ export function PinGate({ unlock, signOut }: {
       void submit(() => unlock(pin));
     }}>
       <h1 className="gate__title"><img className="mm-logo" src="/app-icons/master-money.svg" alt="MasterMoney"/></h1>
-      <PinField label="Введите PIN-код" value={pin} onChange={setPin} autoFocus />
+      <PinField label={tr("Введите PIN-код")} value={pin} onChange={setPin} autoFocus />
       {error && <p className="error" role="alert">{error}</p>}
-      <button className="submit" disabled={busy || pin.length !== 4}>Открыть</button>
+      <button className="submit" disabled={busy || pin.length !== 4}>{tr("Открыть")}</button>
       <button className="pin-link" type="button" disabled={busy} onClick={() => void submit(signOut)}>
-        Войти по паролю
+        {tr("Войти по паролю")}
       </button>
     </form>
   </main>;

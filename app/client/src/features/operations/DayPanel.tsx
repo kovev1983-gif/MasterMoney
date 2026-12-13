@@ -1,6 +1,6 @@
+import { tr, formatRub } from '../../shared/i18n/index.ts';
 import { useCallback, useEffect, useState } from 'react';
 import type { Category, FlowKind, IncomeSource, Operation, Person } from '@msave/shared';
-import { formatRub } from '@msave/shared';
 import { SlideOver } from '../../widgets/SlideOver/SlideOver.tsx';
 import { OperationCard } from './OperationCard.tsx';
 import {
@@ -100,7 +100,7 @@ export function DayPanel({
       await load();
       onChanged();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось сохранить');
+      setError(e instanceof Error ? e.message : tr("Не удалось сохранить"));
     } finally {
       setBusy(false);
     }
@@ -158,16 +158,16 @@ export function DayPanel({
     <SlideOver
       open={date !== null}
       title={date ?? ''}
-      subtitle={`${kind === 'expense' ? 'Расходы' : 'Доходы'} за день: ${formatRub(dayTotal)} ₽`}
+      subtitle={tr("{0} за день: {1} ₽", kind === 'expense' ? tr("Расходы") : tr("Доходы"), formatRub(dayTotal))}
       onClose={onClose}
       footer={
         operations.length > 0 ? (
           <div className="daypanel__bulk">
             <button type="button" className="btn btn--ghost" onClick={() => void bulk(false)}>
-              Отменить всё
+              {tr("Отменить всё")}
             </button>
             <button type="button" className="btn btn--primary" onClick={() => void bulk(true)}>
-              Провести всё
+              {tr("Провести всё")}
             </button>
           </div>
         ) : undefined
@@ -176,19 +176,19 @@ export function DayPanel({
       <div className="daypanel__switch">
         <button
           type="button"
-          aria-label="Переключить на расход"
+          aria-label={tr("Переключить на расход")}
           onClick={() => onKindChange('expense')}
           className={kind === 'expense' ? 'daypanel__arrow daypanel__arrow--on' : 'daypanel__arrow'}
         >
-          ‹ Расход
+          {tr("‹ Расход")}
         </button>
         <button
           type="button"
-          aria-label="Переключить на доход"
+          aria-label={tr("Переключить на доход")}
           onClick={() => onKindChange('income')}
           className={kind === 'income' ? 'daypanel__arrow daypanel__arrow--on' : 'daypanel__arrow'}
         >
-          Доход ›
+          {tr("Доход ›")}
         </button>
       </div>
 
@@ -204,12 +204,12 @@ export function DayPanel({
         onSubmitAndPost={(input) => void save(input)}
         busy={busy}
         error={error}
-        submitLabel={editing ? 'Сохранить правку' : 'Сохранить черновиком'}
+        submitLabel={editing ? tr("Сохранить правку") : tr("Сохранить черновиком")}
       />
 
       {drafts.length > 0 && (
         <section className="daypanel__list">
-          <h3>Непроведённые</h3>
+          <h3>{tr("Непроведённые")}</h3>
           {drafts.map((o) => (
             <OperationCard
               key={o.id}
@@ -238,7 +238,7 @@ export function DayPanel({
 
       {posted.length > 0 && (
         <section className="daypanel__list">
-          <h3>Проведённые</h3>
+          <h3>{tr("Проведённые")}</h3>
           {posted.map((o) => (
             <OperationCard
               key={o.id}

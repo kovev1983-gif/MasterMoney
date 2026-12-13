@@ -1,9 +1,10 @@
+import { tr, locale } from '../../shared/i18n/index.ts';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { addDays, isDateStr } from '@msave/shared';
 import { Icon } from '../../widgets/AppShell/Icon.tsx';
 
-const weekday = new Intl.DateTimeFormat('ru', { weekday: 'short' });
-const fullDate = new Intl.DateTimeFormat('ru', { dateStyle: 'long' });
+const weekday = () => new Intl.DateTimeFormat(locale(), { weekday: 'short' });
+const fullDate = () => new Intl.DateTimeFormat(locale(), { dateStyle: 'long' });
 
 export function DateRail({ value, today, onChange }: { value: string; today: string; onChange: (date: string) => void }) {
   const end = (d: string) => addDays(d, 6) < today ? addDays(d, 6) : today;
@@ -57,19 +58,19 @@ export function DateRail({ value, today, onChange }: { value: string; today: str
     setLast(next > today ? today : next);
   }
   return <div className="date-picker">
-    <div className="date-caption"><span>Дата операции</span><strong>{fullDate.format(new Date(value + 'T12:00:00'))}</strong></div>
+    <div className="date-caption"><span>{tr("Дата операции")}</span><strong>{fullDate().format(new Date(value + 'T12:00:00'))}</strong></div>
     <div className="date-controls">
       <label className="date-calendar"><Icon name="calendar" />
-        <input type="date" aria-label="Выбрать дату в календаре" value={value} max={today}
+        <input type="date" aria-label={tr("Выбрать дату в календаре")} value={value} max={today}
           onClick={e => { try { e.currentTarget.showPicker?.(); } catch { /* браузер открывает календарь самостоятельно */ } }}
           onChange={e => pick(e.target.value)} /></label>
-      <div className="date-rail" ref={rail} onScroll={extend} aria-label="Дни">
+      <div className="date-rail" ref={rail} onScroll={extend} aria-label={tr("Дни")}>
         {days.map(day => <button type="button" key={day} data-day={day} aria-pressed={day === value}
-          aria-label={fullDate.format(new Date(day + 'T12:00:00'))} onClick={() => onChange(day)}>
-          <small>{day === today ? 'Сегодня' : weekday.format(new Date(day + 'T12:00:00'))}</small><b>{Number(day.slice(-2))}</b>
+          aria-label={fullDate().format(new Date(day + 'T12:00:00'))} onClick={() => onChange(day)}>
+          <small>{day === today ? tr("Сегодня") : weekday().format(new Date(day + 'T12:00:00'))}</small><b>{Number(day.slice(-2))}</b>
         </button>)}
       </div>
     </div>
-    {value !== today && <button type="button" className="date-today" onClick={() => pick(today)}>Вернуться к сегодня</button>}
+    {value !== today && <button type="button" className="date-today" onClick={() => pick(today)}>{tr("Вернуться к сегодня")}</button>}
   </div>;
 }

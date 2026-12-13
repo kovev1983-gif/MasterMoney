@@ -27,9 +27,11 @@ function refuseLive(url) {
 }
 refuseLive(BASE);
 
+// Each isolated run needs an empty ledger, even when the test stack is reused.
+const account = BASE === 'http://127.0.0.1:3290' ? 'api-' + crypto.randomUUID() : 'api-probe';
 const OWNER = {
-  login: 'api-probe',
-  email: 'api-probe@example.com',
+  login: account,
+  email: account + '@example.com',
   name: 'Проверка API',
   password: 'api-probe-12345',
 };

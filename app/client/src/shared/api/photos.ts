@@ -1,3 +1,4 @@
+import { tr } from '../i18n/index.ts';
 import { useEffect, useState } from 'react';
 import { getAccessToken } from './client.ts';
 
@@ -62,17 +63,17 @@ export function usePhoto(photoId: string | null | undefined): string | null {
 export function fileToDataUrl(file: File, max = 512): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Не удалось прочитать файл'));
+    reader.onerror = () => reject(new Error(tr("Не удалось прочитать файл")));
     reader.onload = () => {
       const img = new Image();
-      img.onerror = () => reject(new Error('Это не картинка'));
+      img.onerror = () => reject(new Error(tr("Это не картинка")));
       img.onload = () => {
         const scale = Math.min(1, max / Math.max(img.width, img.height));
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
         const ctx = canvas.getContext('2d');
-        if (!ctx) return reject(new Error('Браузер не дал холст'));
+        if (!ctx) return reject(new Error(tr("Браузер не дал холст")));
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         let data = canvas.toDataURL('image/jpeg', 0.85);
         if (data.length > 540000) data = canvas.toDataURL('image/jpeg', 0.55);

@@ -16,6 +16,7 @@ export interface IssuedSession {
 const REGISTRATION_LOCK = 774_311;
 
 export async function registerUser(input: {
+  language?: 'ru' | 'en';
   login: string;
   email: string;
   name: string;
@@ -27,16 +28,16 @@ export async function registerUser(input: {
 
   return withTransaction(async (client) => {
     const created = await client.query<UserRow>(
-      `INSERT INTO users (login, email, name, password_hash, role)
-       VALUES ($1, $2, $3, $4, 'user')
+      `INSERT INTO users (login, email, name, password_hash, role, settings)
+       VALUES ($1, $2, $3, $4, 'user', $5::jsonb)
        ON CONFLICT DO NOTHING
        RETURNING ${USER_COLUMNS}`,
-      [input.login, input.email, input.name, passwordHash],
+      [input.login, input.email, input.name, passwordHash, JSON.stringify({language:input.language ?? 'ru'})],
     );
     const row = created.rows[0];
     if (!row) throw conflict('Логин или почта уже используются');
 
-    await seedIncomeSources(client, row.id);
+    await seedIncomeSources(client, row.id, input.language);
 
     const next = generateRefreshToken();
     await client.query(
@@ -56,11 +57,12 @@ export async function registerUser(input: {
  */
 const STARTING_SOURCES = ['Работа 1', 'Работа 2', 'Работа 3', 'Бизнес', 'Инвестиции', 'Подарок'];
 
-async function seedIncomeSources(client: pg.PoolClient, userId: string): Promise<void> {
-  for (let i = 0; i < STARTING_SOURCES.length; i += 1) {
+async function seedIncomeSources(client: pg.PoolClient, userId: string, language = 'ru'): Promise<void> {
+  const sources = language === 'en' ? ['Job 1','Job 2','Job 3','Business','Investments','Gift'] : STARTING_SOURCES;
+  for (let i = 0; i < sources.length; i += 1) {
     await client.query('INSERT INTO income_sources (user_id, name, sort) VALUES ($1, $2, $3)', [
       userId,
-      STARTING_SOURCES[i],
+      sources[i],
       (i + 1) * 10,
     ]);
   }

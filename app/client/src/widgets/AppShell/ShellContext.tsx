@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FlowKind } from '@msave/shared';
@@ -63,6 +64,6 @@ export function ShellProvider({ children }: { children: ReactNode }) {
 
 export function useShell(): ShellValue {
   const value = useContext(ShellContext);
-  if (!value) throw new Error('useShell вызван вне ShellProvider');
+  if (!value) throw new Error(tr("useShell вызван вне ShellProvider"));
   return value;
 }

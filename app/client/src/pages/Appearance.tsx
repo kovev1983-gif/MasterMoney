@@ -1,3 +1,4 @@
+import { tr } from '../shared/i18n/index.ts';
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { UserSettings } from '@msave/shared';
 import { meApi } from '../shared/api/client.ts';
@@ -12,8 +13,8 @@ const shapes = {
   cards:'<rect x="1" y="3" width="15" height="10" rx="2"/><path d="M2 6h13M4 10h3"/>',
   chart:'<path d="M2 2v12h14M4 10l4-4 3 2 5-6"/>',
 };
-const patterns = {plain:'Без рисунка',dots:'Точки',dollars:'Доллары',rubles:'Рубли',coins:'Монеты',cards:'Карты',chart:'Графики',mix:'Финансы'};
-const colors = {'#f4f7fb':'Облачный','#d9e8f4':'Голубой','#d8eee4':'Мятный','#f4e8d4':'Песочный','#f4dfe4':'Розовый','#e9e0f5':'Сиреневый','#e5ebd6':'Фисташковый'};
+const patterns = {get plain() { return tr("Без рисунка"); },get dots() { return tr("Точки"); },get dollars() { return tr("Доллары"); },get rubles() { return tr("Рубли"); },get coins() { return tr("Монеты"); },get cards() { return tr("Карты"); },get chart() { return tr("Графики"); },get mix() { return tr("Финансы"); }};
+const colors = {get '#f4f7fb'() { return tr("Облачный"); },get '#d9e8f4'() { return tr("Голубой"); },get '#d8eee4'() { return tr("Мятный"); },get '#f4e8d4'() { return tr("Песочный"); },get '#f4dfe4'() { return tr("Розовый"); },get '#e9e0f5'() { return tr("Сиреневый"); },get '#e5ebd6'() { return tr("Фисташковый"); }};
 function patternImage(key:string) {
   if (key === 'dots') return 'radial-gradient(circle, #53677858 1px, transparent 1.25px)';
   if (key !== 'mix' && !Object.hasOwn(shapes,key)) return 'none';
@@ -51,21 +52,21 @@ export function Appearance() {
     try {
       const id = file ? (await photosApi.upload(await fileToDataUrl(file,1024))).photoId : photoId;
       const settings:UserSettings = {backgroundColor:color,backgroundPattern:pattern,backgroundPhotoId:id};
-      setUser((await meApi.patch({settings})).user); setPhotoId(id); setFile(null); setStatus('Фон сохранён');
-    } catch (e) { setStatus(e instanceof Error ? e.message : 'Не удалось сохранить фон'); }
+      setUser((await meApi.patch({settings})).user); setPhotoId(id); setFile(null); setStatus(tr("Фон сохранён"));
+    } catch (e) { setStatus(e instanceof Error ? e.message : tr("Не удалось сохранить фон")); }
     finally { setBusy(false); }
   }
   return <fieldset className="appearance" disabled={busy}>
-    <div className="wallpaper appearance-preview" aria-label="Предпросмотр фона" style={wallpaper(color,pattern,preview ?? existing)} />
-    <strong>Цвет фона</strong><div className="color-swatches">{Object.entries(colors).map(([value,name]) =>
+    <div className="wallpaper appearance-preview" aria-label={tr("Предпросмотр фона")} style={wallpaper(color,pattern,preview ?? existing)} />
+    <strong>{tr("Цвет фона")}</strong><div className="color-swatches">{Object.entries(colors).map(([value,name]) =>
       <button key={value} type="button" title={name} aria-label={name} aria-pressed={color===value} style={{backgroundColor:value}}
         onClick={() => {setColor(value);setStatus('');}}>{color===value?'✓':''}</button>)}</div>
-    <label className="field">Рисунок<select value={pattern} onChange={e => {setPattern(e.target.value);setStatus('');}}>
+    <label className="field">{tr("Рисунок")}<select value={pattern} onChange={e => {setPattern(e.target.value);setStatus('');}}>
       {Object.entries(patterns).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-    <div className="appearance-actions"><label className="btn btn--ghost file-choice">Своя картинка<input aria-label="Своя картинка" type="file" accept="image/*"
+    <div className="appearance-actions"><label className="btn btn--ghost file-choice">{tr("Своя картинка")}<input aria-label={tr("Своя картинка")} type="file" accept="image/*"
       onChange={e => {setFile(e.target.files?.[0] ?? null);e.target.value='';setStatus('');}} /></label>
-      {(file || photoId) && <button className="btn btn--ghost" type="button" onClick={() => {setPhotoId(null);setFile(null);setStatus('');}}>Убрать картинку</button>}</div>
-    <button type="button" className="btn btn--primary" onClick={() => void apply()}>{busy?'Сохранение…':'Применить фон'}</button>
+      {(file || photoId) && <button className="btn btn--ghost" type="button" onClick={() => {setPhotoId(null);setFile(null);setStatus('');}}>{tr("Убрать картинку")}</button>}</div>
+    <button type="button" className="btn btn--primary" onClick={() => void apply()}>{busy?tr("Сохранение…"):tr("Применить фон")}</button>
     {status && <span role="status">{status}</span>}
   </fieldset>;
 }

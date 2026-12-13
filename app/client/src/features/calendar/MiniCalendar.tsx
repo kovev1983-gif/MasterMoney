@@ -1,5 +1,6 @@
+import { tr, monthName } from '../../shared/i18n/index.ts';
 import { useState } from 'react';
-import { addMonths, endOfMonth, monthName, startOfMonth, startOfWeek, addDays } from '@msave/shared';
+import { addMonths, endOfMonth, startOfMonth, startOfWeek, addDays } from '@msave/shared';
 
 /**
  * Календарик выбора даты (ТЗ 11:04): «сделай такой красивый вебовский
@@ -10,7 +11,7 @@ import { addMonths, endOfMonth, monthName, startOfMonth, startOfWeek, addDays } 
  * по-своему, а на телефоне открывает системный выбор, который к оформлению
  * программы отношения не имеет.
  */
-const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] as const;
 
 export function MiniCalendar({ value, onPick }: { value: string; onPick: (date: string) => void }) {
   const [shown, setShown] = useState(() => startOfMonth(value));
@@ -30,21 +31,21 @@ export function MiniCalendar({ value, onPick }: { value: string; onPick: (date: 
   return (
     <div className="minical">
       <div className="minical__head">
-        <button type="button" onClick={() => setShown(addMonths(shown, -1))} aria-label="Прошлый месяц">
+        <button type="button" onClick={() => setShown(addMonths(shown, -1))} aria-label={tr("Прошлый месяц")}>
           ‹
         </button>
         <span className="minical__title">
           {monthName(shown)} {shown.slice(0, 4)}
         </span>
-        <button type="button" onClick={() => setShown(addMonths(shown, 1))} aria-label="Следующий месяц">
+        <button type="button" onClick={() => setShown(addMonths(shown, 1))} aria-label={tr("Следующий месяц")}>
           ›
         </button>
       </div>
 
       <div className="minical__grid">
         {WEEKDAYS.map((w) => (
-          <span key={w} className="minical__weekday">
-            {w}
+          <span key={tr(w)} className="minical__weekday">
+            {tr(w)}
           </span>
         ))}
         {cells.map((date) => {

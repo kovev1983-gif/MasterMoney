@@ -16,7 +16,7 @@ import org.json.JSONObject;
 
 /** Канал только для главного документа проверенного адреса MasterMoney. */
 final class BankChannel {
-    private final Activity activity;
+    private final MainActivity activity;
     private final WebMessagePort port;
     private final String origin;
     private final Runnable listener = () -> refresh();
@@ -24,7 +24,7 @@ final class BankChannel {
     private volatile boolean closed;
     private AlertDialog dialog;
 
-    BankChannel(Activity activity, WebView web, String origin) {
+    BankChannel(MainActivity activity, WebView web, String origin) {
         this.activity = activity;
         this.origin = origin;
         WebMessagePort[] ports = web.createWebMessageChannel();
@@ -67,10 +67,10 @@ final class BankChannel {
 
     private String name(String id) {
         switch (id) {
-            case "sber": return "СберБанк";
-            case "tbank": return "Т-Банк";
-            case "alfa": return "Альфа-Банк";
-            case "vtb": return "ВТБ";
+            case "sber": return activity.text("СберБанк", "SberBank");
+            case "tbank": return activity.text("Т-Банк", "T-Bank");
+            case "alfa": return activity.text("Альфа-Банк", "Alfa-Bank");
+            case "vtb": return activity.text("ВТБ", "VTB");
             default: return null;
         }
     }
@@ -79,6 +79,7 @@ final class BankChannel {
         String action=message.optString("action");
         String id=message.optString("id");
         switch (action) {
+            case "language": activity.setLanguage(id); return;
             case "lock":
             case "logout":
                 MainActivity.persistSession();
@@ -102,11 +103,11 @@ final class BankChannel {
                 if (dialog!=null && dialog.isShowing()) return;
                 final String requestedBy=user;
                 dialog = new AlertDialog.Builder(activity)
-                    .setTitle("Включить «"+name(id)+"»?")
-                    .setMessage("MasterMoney будет распознавать новые уведомления этого банка. Сумма, время и описание операции останутся на телефоне до вашей проверки. В бюджет попадут только подтверждённые записи.")
-                    .setPositiveButton("Включить",(d,b) -> {
+                    .setTitle(activity.english() ? "Enable "+name(id)+"?" : "Включить «"+name(id)+"»?")
+                    .setMessage(activity.text("MasterMoney будет распознавать новые уведомления этого банка. Сумма, время и описание операции останутся на телефоне до вашей проверки. В бюджет попадут только подтверждённые записи.", "MasterMoney will recognize new notifications from this bank. The amount, time and description stay on your device until you review the transaction. Only confirmed entries are added to your budget."))
+                    .setPositiveButton(activity.text("Включить", "Enable"),(d,b) -> {
                         if (!closed && requestedBy.equals(user) && granted()) apply("enable",id);
-                    }).setNegativeButton("Отмена",(d,b) -> refresh()).setOnCancelListener(d -> refresh()).show();
+                    }).setNegativeButton(activity.text("Отмена", "Cancel"),(d,b) -> refresh()).setOnCancelListener(d -> refresh()).show();
                 break;
             case "disable": if (name(id)!=null) apply(action,id); break;
             case "income":

@@ -1,3 +1,4 @@
+import { tr, systemText } from '../../shared/i18n/index.ts';
 import type { AssistantReaction } from '@msave/shared';
 import { useSession } from '../../shared/auth/AuthContext.tsx';
 import { usePhoto } from '../../shared/api/photos.ts';
@@ -31,10 +32,10 @@ export function AssistantBubble({
         )}
       </div>
       <div className="bubble__text">
-        <span className="bubble__name">{reaction.name}</span>
+        <span className="bubble__name">{systemText(reaction.name)}</span>
         <p>{reaction.text}</p>
       </div>
-      <button type="button" className="bubble__close" onClick={onClose} aria-label="Закрыть">
+      <button type="button" className="bubble__close" onClick={onClose} aria-label={tr("Закрыть")}>
         ✕
       </button>
     </div>

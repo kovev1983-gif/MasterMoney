@@ -225,3 +225,11 @@
 .period-rail button[aria-pressed=true] { background: var(--brand-ink); color: white; }
 .period-rail .period-month { box-sizing: border-box; width: 54px; height: 54px; padding: 3px; align-content: center; gap: 2px; }
 .period-month small { font-size: 11px; }
+
+@media (max-width: 475px) {
+  .pocket .pocket-brand { gap: 4px; flex-wrap: nowrap; padding-inline: 8px; }
+  .pocket .pocket-brand img.pocket-wordmark { width: min(46vw, 174px); min-width: 0; }
+  .pocket .pocket-brand .pocket-install { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .pocket .pocket-brand .pocket-install svg { display: block; width: 20px; }
+  .pocket .pocket-brand .pocket-install span { display: none; }
+}

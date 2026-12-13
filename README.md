@@ -1,8 +1,11 @@
-<p align="center">
-  <a href="https://money-save-pro.ru/"><img src="app/client/public/app-icons/master.svg" width="88" height="88" alt="MasterMoney"></a>
-</p>
-
-<h1 align="center">MasterMoney</h1>
+<h1 align="center">
+  <a href="https://money-save-pro.ru/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/master-money-dark.svg">
+      <img src="app/client/public/app-icons/master-money.svg" width="378" alt="MasterMoney">
+    </picture>
+  </a>
+</h1>
 
 <p align="center">
   <strong>Record a purchase, check your balance and see where the month is heading.</strong>
@@ -12,14 +15,14 @@
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/kovev1983-gif/MasterMoney?style=flat-square&amp;logo=github&amp;label=release&amp;color=3349ce"></a>
   <a href="#github-activity"><img alt="GitHub repository views in the last 14 days, with the snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterMoney%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;cacheSeconds=3600"></a>
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases"><img alt="Total MasterMoney APK downloads on GitHub" src="https://img.shields.io/github/downloads/kovev1983-gif/MasterMoney/MasterMoney.apk?style=flat-square&amp;logo=android&amp;logoColor=white&amp;label=APK%20downloads&amp;color=087762&amp;displayAssetName=false"></a>
-  <a href="#get-started"><img alt="Russian interface, amounts in rubles" src="https://img.shields.io/badge/interface-RU%20%7C%20RUB-225D9B?style=flat-square"></a>
+  <a href="#get-started"><img alt="Available in English and Russian" src="https://img.shields.io/badge/languages-EN%20%7C%20RU-225D9B?style=flat-square"></a>
   <a href="https://yoomoney.ru/fundraise/1M4QD2RR724.261213"><img alt="Donate to MasterMoney via YooMoney in RUB" src="https://img.shields.io/badge/Donate-YooMoney%20%7C%20RUB-7136D5?style=flat-square"></a>
 </p>
 
 <p align="center">
   <a href="https://money-save-pro.ru/"><strong>Open the website</strong></a> ·
   <a href="https://money-save-pro.ru/mobile/"><strong>Mobile web</strong></a> ·
-  <a href="https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.5.0/MasterMoney-demo.html"><strong>Try the offline dashboard</strong></a> ·
+  <a href="https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.0/MasterMoney-demo.html"><strong>Try the offline dashboard</strong></a> ·
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/latest/download/MasterMoney.apk"><strong>Download for Android</strong></a>
 </p>
 
@@ -35,13 +38,13 @@ MasterMoney keeps both figures in view. Tap a category to see what changed, or c
 
 ## Get started
 
-- **Explore the example.** [Download the interactive dashboard](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.5.0/MasterMoney-demo.html) and open the HTML file in a browser. Choose **Темп расходов** (spending pace) or **Лимиты** (limits). The example runs offline with fictional data. It needs no login or bank access.
+- **Explore the example.** [Download the interactive dashboard](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.0/MasterMoney-demo.html) and open the HTML file in a browser. Choose **Темп расходов** (spending pace) or **Лимиты** (limits). The example runs offline with fictional data. It needs no login or bank access.
 - **Use a browser.** Open [the website](https://money-save-pro.ru/) or [the mobile interface](https://money-save-pro.ru/mobile/). You can add the mobile page to your home screen.
 - **Use Android.** Download [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/latest/download/MasterMoney.apk) for Android 8 or later. The app loads the web interface from the configured server. Use the same account on the phone and in the browser to share your ledger.
 
-> **Version note · December 13, 2026** — The public site still offers Money-Save 0.3.0 for Android. This repository contains the MasterMoney web interface and [Android 0.5.0](https://github.com/kovev1983-gif/MasterMoney/releases/tag/v0.5.0). Features such as the bank review inbox require the updated web interface on the server as well as the APK.
+> **[MasterMoney 0.6.0](https://github.com/kovev1983-gif/MasterMoney/releases/tag/v0.6.0)** brings English and Russian to the browser and Android. Choose your language at sign-in or change it in your profile. Existing Android users can install the signed update over the previous version.
 
-The interface is in Russian. Amounts are in Russian rubles (RUB). All 20 screenshots use a sample account. Select any image to enlarge it.
+Choose **English** or **Русский** in **Profile → App language** on desktop or **Settings → App language** on mobile. The choice follows your account. Both languages use Russian rubles (RUB). The 20 screenshots show a fictional account in Russian. Switch languages in the offline example with the button next to the logo. Select any image to enlarge it.
 
 ## Record a purchase or income
 
@@ -181,6 +184,7 @@ It uses `moneysave_test`, API port `3290` and web port `5390`. Use a second term
 ```sh
 npm run e2e
 npm run e2e:api
+npm run e2e:language
 npm run readme:images
 ```
 

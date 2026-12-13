@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { meApi } from '../../shared/api/client.ts';
@@ -5,11 +6,11 @@ import { useSession } from '../../shared/auth/AuthContext.tsx';
 import { Icon } from '../../widgets/AppShell/Icon.tsx';
 
 export const mobileTabs = [
-  {id:'entry', path:'/mobile/', label:'Запись', icon:'add'},
-  {id:'expenses', path:'/mobile/expenses', label:'Реестр', icon:'ledger'},
-  {id:'dashboard', path:'/mobile/dashboard', label:'Дашборд', icon:'report'},
-  {id:'budgets', path:'/mobile/budgets', label:'Бюджет', icon:'budget'},
-  {id:'ask', path:'/mobile/ask', label:'Спросить', icon:'assistant'},
+  {id:'entry', path:'/mobile/', get label() { return tr("Запись"); }, icon:'add'},
+  {id:'expenses', path:'/mobile/expenses', get label() { return tr("Реестр"); }, icon:'ledger'},
+  {id:'dashboard', path:'/mobile/dashboard', get label() { return tr("Дашборд"); }, icon:'report'},
+  {id:'budgets', path:'/mobile/budgets', get label() { return tr("Бюджет"); }, icon:'budget'},
+  {id:'ask', path:'/mobile/ask', get label() { return tr("Спросить"); }, icon:'assistant'},
 ] as const;
 
 export function MobileTabsSettings() {
@@ -23,7 +24,7 @@ export function MobileTabsSettings() {
     setPending(next); setError('');
     try {
       setUser((await meApi.patch({settings:{hiddenMobileTabs:next}})).user);
-    } catch { setError('Не удалось сохранить нижнюю панель'); }
+    } catch { setError(tr("Не удалось сохранить нижнюю панель")); }
     finally { setPending(null); }
   }
   return <><div className="settings-group">{mobileTabs.map(tab => <div className="settings-row" key={tab.id}>

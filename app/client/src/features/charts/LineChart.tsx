@@ -1,5 +1,6 @@
+import { tr, bucketTitle, formatRub } from '../../shared/i18n/index.ts';
 import type { ChartPoint } from '../../shared/api/money.ts';
-import { formatRub } from '@msave/shared';
+
 
 /**
  * Плавный график факта против бюджета (ТЗ 46:18).
@@ -25,7 +26,7 @@ export function LineChart({
     return (
       <div className="chart">
         <span className="chart__title">{title}</span>
-        <p className="radar__hint">Для графика нужно хотя бы две точки</p>
+        <p className="radar__hint">{tr("Для графика нужно хотя бы две точки")}</p>
       </div>
     );
   }
@@ -60,18 +61,18 @@ export function LineChart({
         {points.map((p, i) => (
           <g key={p.from}>
             {i < fact.length && <circle cx={x(i)} cy={y(fact[i]!)} r="3" className="chart__dot" style={{ fill: color }}>
-              <title>{`${p.label}: факт ${formatRub(fact[i]!)} ₽, план ${formatRub(plan[i]!)} ₽`}</title>
+              <title>{tr("{0}: факт {1} ₽, план {2} ₽", bucketTitle(p.label), formatRub(fact[i]!), formatRub(plan[i]!))}</title>
             </circle>}
             <text x={x(i)} y={H - 8} className="chart__label" textAnchor="middle">
-              {p.label}
+              {bucketTitle(p.label)}
             </text>
           </g>
         ))}
       </svg>
 
       <div className="chart__legend">
-        <span className="chart__key" style={{ background: color }} /> факт
-        <span className="chart__key chart__key--plan" /> бюджет
+        <span className="chart__key" style={{ background: color }} /> {tr("факт")}
+        <span className="chart__key chart__key--plan" /> {tr("бюджет")}
       </div>
     </div>
   );

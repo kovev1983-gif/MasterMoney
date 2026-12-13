@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Person } from '@msave/shared';
 import { usePhoto } from '../../shared/api/photos.ts';
@@ -10,7 +11,7 @@ function PersonChoice({ person, selected, onSelect }: {
   const photo = usePhoto(person.photoId);
   return <button type="button" className="person-choice" aria-pressed={selected} onClick={() => onSelect(person.id)}>
     <span className="person-avatar" aria-hidden="true">{photo ? <img src={photo} alt="" /> : person.name.trim().slice(0, 1)}</span>
-    <span>{person.name}{person.isSelf && <small>Вы</small>}</span>
+    <span>{person.name}{person.isSelf && <small>{tr("Вы")}</small>}</span>
   </button>;
 }
 export function PersonRail({ persons, selected, onSelect }: { persons: Person[]; selected: string; onSelect: (id: string) => void }) {
@@ -28,14 +29,14 @@ export function PersonRail({ persons, selected, onSelect }: { persons: Person[];
   function choose(id: string) { onSelect(id); setOpen(false); }
   function choices() {
     return <>{persons.map(p => <PersonChoice key={p.id} person={p} selected={selected === p.id} onSelect={choose} />)}
-      <button type="button" className="person-choice" aria-pressed={!selected} onClick={() => choose('')}>Не указано</button></>;
+      <button type="button" className="person-choice" aria-pressed={!selected} onClick={() => choose('')}>{tr("Не указано")}</button></>;
   }
   return <div>
-    <strong>На кого потрачено</strong>
-    <div className="person-picker"><button type="button" aria-label="Выбрать человека из списка" className="person-open" onClick={() => setOpen(true)}><Icon name="profile" /></button>
-      <div ref={rail} className="person-rail" role="group" aria-label="На кого потрачено">{choices()}</div>
+    <strong>{tr("На кого потрачено")}</strong>
+    <div className="person-picker"><button type="button" aria-label={tr("Выбрать человека из списка")} className="person-open" onClick={() => setOpen(true)}><Icon name="profile" /></button>
+      <div ref={rail} className="person-rail" role="group" aria-label={tr("На кого потрачено")}>{choices()}</div>
     </div>
-    <SlideOver open={open} title="На кого потрачено" onClose={() => setOpen(false)}>
+    <SlideOver open={open} title={tr("На кого потрачено")} onClose={() => setOpen(false)}>
       <div className="person-list">{open && choices()}</div>
     </SlideOver>
   </div>;

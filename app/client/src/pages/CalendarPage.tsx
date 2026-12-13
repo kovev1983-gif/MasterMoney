@@ -1,6 +1,7 @@
+import { tr, formatRub, monthName } from '../shared/i18n/index.ts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Category, FlowKind, IncomeSource, Operation, Person } from '@msave/shared';
-import { addMonths, formatRub, monthName, startOfMonth } from '@msave/shared';
+import { addMonths, startOfMonth } from '@msave/shared';
 import { MonthGrid } from '../features/calendar/MonthGrid.tsx';
 import { YearGrid } from '../features/calendar/YearGrid.tsx';
 import { DayPanel } from '../features/operations/DayPanel.tsx';
@@ -56,7 +57,7 @@ export function CalendarPage() {
       }
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось загрузить календарь');
+      setError(e instanceof Error ? e.message : tr("Не удалось загрузить календарь"));
     }
   }, [anchor, kind, view, windowKind, today, setDrafts, setHeaderStats]);
 
@@ -94,14 +95,14 @@ export function CalendarPage() {
             className={kind === 'expense' ? 'segmented__on' : ''}
             onClick={() => setKind('expense')}
           >
-            Расходы
+            {tr("Расходы")}
           </button>
           <button
             type="button"
             className={kind === 'income' ? 'segmented__on' : ''}
             onClick={() => setKind('income')}
           >
-            Доходы
+            {tr("Доходы")}
           </button>
         </div>
 
@@ -111,32 +112,32 @@ export function CalendarPage() {
             className={view === 'month' ? 'segmented__on' : ''}
             onClick={() => setView('month')}
           >
-            Месяц
+            {tr("Месяц")}
           </button>
           <button
             type="button"
             className={view === 'year' ? 'segmented__on' : ''}
             onClick={() => setView('year')}
           >
-            Год
+            {tr("Год")}
           </button>
         </div>
 
         {view === 'month' && (
-          <div className="segmented" title="С чего считать накопительную цифру">
+          <div className="segmented" title={tr("С чего считать накопительную цифру")}>
             <button
               type="button"
               className={windowKind === 'week' ? 'segmented__on' : ''}
               onClick={() => setWindowKind('week')}
             >
-              Накопительно за неделю
+              {tr("Накопительно за неделю")}
             </button>
             <button
               type="button"
               className={windowKind === 'month' ? 'segmented__on' : ''}
               onClick={() => setWindowKind('month')}
             >
-              За месяц
+              {tr("За месяц")}
             </button>
           </div>
         )}
@@ -152,7 +153,7 @@ export function CalendarPage() {
             ›
           </button>
           <button type="button" className="btn btn--ghost" onClick={() => setAnchor(today)}>
-            Сегодня
+            {tr("Сегодня")}
           </button>
         </div>
       </div>
@@ -165,20 +166,20 @@ export function CalendarPage() {
               итог по месяцу считается всегда (ТЗ 30:18). */}
           {view === 'month' && board && (
             <>
-              {windowKind === 'week' && <TotalsCard title="За неделю" totals={board.weekTotals} kind={kind} />}
-              <TotalsCard title="За месяц" totals={board.monthTotals} kind={kind} />
+              {windowKind === 'week' && <TotalsCard title={tr("За неделю")} totals={board.weekTotals} kind={kind} />}
+              <TotalsCard title={tr("За месяц")} totals={board.monthTotals} kind={kind} />
               {board.forecast.reliable && (
                 <div className="tcard">
-                  <span className="tcard__title">Прогноз на конец месяца</span>
+                  <span className="tcard__title">{tr("Прогноз на конец месяца")}</span>
                   <span className="tcard__value">{formatRub(board.forecast.endOfPeriod)} ₽</span>
                   <span className="tcard__note">
-                    по темпу {formatRub(Math.round(board.forecast.dailyRate))} ₽ в день
+                    {tr("по темпу")} {formatRub(Math.round(board.forecast.dailyRate))} {tr("₽ в день")}
                   </span>
                 </div>
               )}
             </>
           )}
-          {view === 'year' && year && <TotalsCard title="За год" totals={year.yearTotals} kind={kind} />}
+          {view === 'year' && year && <TotalsCard title={tr("За год")} totals={year.yearTotals} kind={kind} />}
         </aside>
 
         <div className="calpage__grid">
@@ -244,15 +245,15 @@ function TotalsCard({
       <span className="tcard__value">{formatRub(totals.fact)} ₽</span>
       {hasPlan ? (
         <>
-          <span className="tcard__note">план {formatRub(totals.plan)} ₽</span>
+          <span className="tcard__note">{tr("план")} {formatRub(totals.plan)} ₽</span>
           <span className={`tcard__dev tcard__dev--${totals.behind ? 'bad' : 'good'}`}>
-            {totals.behind ? 'отставание ' : 'запас '}
+            {totals.behind ? tr("отставание ") : tr("запас ")}
             {formatRub(Math.abs(totals.deviation))} ₽
           </span>
         </>
       ) : (
         <span className="tcard__note">
-          бюджет {kind === 'expense' ? 'расходов' : 'доходов'} не установлен
+          {tr("бюджет")} {kind === 'expense' ? tr("расходов") : tr("доходов")} {tr("не установлен")}
         </span>
       )}
     </div>
@@ -275,14 +276,14 @@ function headerStats(board: BoardResponse, today: string) {
 
   const plan = board.monthTotals.plan;
   return [
-    { label: 'Бюджет месяца', value: plan > 0 ? `${formatRub(plan)} ₽` : '—' },
+    { label: tr("Бюджет месяца"), value: plan > 0 ? `${formatRub(plan)} ₽` : '—' },
     {
-      label: 'Должны были потратить',
+      label: tr("Должны были потратить"),
       value: asOf && plan > 0 ? `${formatRub(asOf.planTotal)} ₽` : '—',
     },
-    { label: 'Потратили', value: `${formatRub(board.monthTotals.fact)} ₽` },
+    { label: tr("Потратили"), value: `${formatRub(board.monthTotals.fact)} ₽` },
     {
-      label: 'Отклонение',
+      label: tr("Отклонение"),
       value: plan > 0 ? `${formatRub(board.monthTotals.deviation)} ₽` : '—',
       bad: board.monthTotals.behind,
     },

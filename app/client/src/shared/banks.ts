@@ -1,11 +1,12 @@
+import { tr, language } from './i18n/index.ts';
 import { useSyncExternalStore } from 'react';
 import { isDateStr, type Category, type FlowKind } from '@msave/shared';
 
 export const banks = [
-  {id:'sber',name:'СберБанк',letter:'С'},
-  {id:'tbank',name:'Т-Банк',letter:'Т'},
-  {id:'alfa',name:'Альфа-Банк',letter:'А'},
-  {id:'vtb',name:'ВТБ',letter:'В'},
+  {id:'sber',get name() { return tr("СберБанк"); },get letter() { return language() === 'en' ? 'S' : 'С'; }},
+  {id:'tbank',get name() { return tr("Т-Банк"); },get letter() { return tr("Т"); }},
+  {id:'alfa',get name() { return tr("Альфа-Банк"); },get letter() { return tr("А"); }},
+  {id:'vtb',get name() { return tr("ВТБ"); },get letter() { return tr("В"); }},
 ] as const;
 export type BankId = typeof banks[number]['id'];
 export type ImportMode = 'both' | FlowKind;
@@ -42,7 +43,7 @@ function update(next: BankState | null) {
   listeners.forEach(notify => notify());
 }
 
-export function bankCommand(action:Command, id='') {
+export function bankCommand(action:Command|'language', id='') {
   port?.postMessage(JSON.stringify({action,id}));
 }
 
@@ -86,6 +87,7 @@ if (apkVersion>=5 && window.top===window) {
           modes:data.modes ?? {},pending:data.pending.filter(validItem).reverse()});
       } catch { /* Пропускаем сообщения неподдерживаемой версии. */ }
     };
+    if (apkVersion >= 6) bankCommand('language', language());
     if (!locked && account) bankCommand('bind',account);
     else if (!locked) bankCommand('logout');
   });

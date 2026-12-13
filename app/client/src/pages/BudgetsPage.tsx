@@ -1,16 +1,7 @@
+import { tr, decimal, displayDate, formatRub } from '../shared/i18n/index.ts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { BudgetPeriodKind, BudgetRecord, Category, FlowKind, PeriodKind } from '@msave/shared';
-import {
-  defaultValidity,
-  dailyPlan,
-  formatRub,
-  kopeksFromInput,
-  isDateStr,
-  endOfMonth,
-  periodsInValidity,
-  periodOf,
-  totalOverValidity,
-} from '@msave/shared';
+import { defaultValidity, dailyPlan, kopeksFromInput, isDateStr, endOfMonth, periodsInValidity, periodOf, totalOverValidity } from '@msave/shared';
 import { budgetsApi, classifierApi, today as todayStr } from '../shared/api/money.ts';
 import { SlideOver } from '../widgets/SlideOver/SlideOver.tsx';
 import { Icon } from '../widgets/AppShell/Icon.tsx';
@@ -23,11 +14,11 @@ import { Icon } from '../widgets/AppShell/Icon.tsx';
  * тысяч» со сроком год означает по сто тысяч в каждом месяце года.
  */
 const PERIODS: { value: BudgetPeriodKind; label: string; every: string }[] = [
-  { value: 'week', label: 'Неделя', every: 'каждую неделю' },
-  { value: 'month', label: 'Месяц', every: 'каждый месяц' },
-  { value: 'quarter', label: 'Квартал', every: 'каждый квартал' },
-  { value: 'year', label: 'Год', every: 'каждый год' },
-  { value: 'custom', label: 'Свой период', every: 'за весь период' },
+  { value: 'week', get label() { return tr("Неделя"); }, get every() { return tr("каждую неделю"); } },
+  { value: 'month', get label() { return tr("Месяц"); }, get every() { return tr("каждый месяц"); } },
+  { value: 'quarter', get label() { return tr("Квартал"); }, get every() { return tr("каждый квартал"); } },
+  { value: 'year', get label() { return tr("Год"); }, get every() { return tr("каждый год"); } },
+  { value: 'custom', get label() { return tr("Свой период"); }, get every() { return tr("за весь период"); } },
 ];
 
 /** Сколько периодов предлагать по умолчанию: год работы бюджета. */
@@ -61,17 +52,17 @@ export function BudgetsPage({ mobile = false }: { mobile?: boolean }) {
   return (
     <div className="budgets">
       {mobile ? <>
-        <div className="segmented budgets__switch" role="group" aria-label="Вид бюджета">
+        <div className="segmented budgets__switch" role="group" aria-label={tr("Вид бюджета")}>
           {BUDGET_KINDS.map(kind => (
             <button key={kind} type="button" aria-pressed={kind === visibleKind}
               className={kind === visibleKind ? 'segmented__on' : ''} onClick={() => setVisibleKind(kind)}>
-              {kind === 'expense' ? 'Расходы' : 'Доходы'}
+              {kind === 'expense' ? tr("Расходы") : tr("Доходы")}
             </button>
           ))}
         </div>
         <button type="button" className="btn btn--ghost budgets__add"
           onClick={() => setEditing({ open: true, kind: visibleKind, budget: null })}>
-          <Icon name="add" />Добавить бюджет
+          <Icon name="add" />{tr("Добавить бюджет")}
         </button>
       </> : <div className="budgets__head">
         <button
@@ -79,14 +70,14 @@ export function BudgetsPage({ mobile = false }: { mobile?: boolean }) {
           className="btn btn--primary"
           onClick={() => setEditing({ open: true, kind: 'expense', budget: null })}
         >
-          Установить бюджет расходов
+          {tr("Установить бюджет расходов")}
         </button>
         <button
           type="button"
           className="btn btn--primary"
           onClick={() => setEditing({ open: true, kind: 'income', budget: null })}
         >
-          Установить бюджет доходов
+          {tr("Установить бюджет доходов")}
         </button>
       </div>}
 
@@ -94,10 +85,10 @@ export function BudgetsPage({ mobile = false }: { mobile?: boolean }) {
         const list = budgets.filter((b) => b.kind === kind);
         return (
           <section key={kind} className="budgets__section">
-            {!mobile && <h2>{kind === 'expense' ? 'Расходы' : 'Доходы'}</h2>}
+            {!mobile && <h2>{kind === 'expense' ? tr("Расходы") : tr("Доходы")}</h2>}
             {list.length === 0 && (
               <p className="opform__empty">
-                Бюджет не установлен. Пока его нет, календарь показывает только факт.
+                {tr("Бюджет не установлен. Пока его нет, календарь показывает только факт.")}
               </p>
             )}
             <div className="cards">
@@ -119,7 +110,7 @@ export function BudgetsPage({ mobile = false }: { mobile?: boolean }) {
                             {category.name}
                           </>
                         ) : (
-                          'В целом, без категорий'
+                          tr("В целом, без категорий")
                         )}
                       </span>
                       <span className="bcard__amount">{formatRub(b.amountKopeks, b.amountKopeks % 100 !== 0)} ₽</span>
@@ -127,30 +118,30 @@ export function BudgetsPage({ mobile = false }: { mobile?: boolean }) {
 
                     <p className="bcard__rule">
                       {!mobile && `${formatRub(b.amountKopeks, b.amountKopeks % 100 !== 0)} ₽ `}
-                      {period.every} с {b.validFrom.split('-').reverse().join('.')} по {b.validTo.split('-').reverse().join('.')}
+                      {period.every} {tr("с")} {displayDate(b.validFrom)} {tr("по")} {displayDate(b.validTo)}
                     </p>
-                    <p className="bcard__total">Всего за срок: {formatRub(total, total % 100 !== 0)} ₽</p>
+                    <p className="bcard__total">{tr("Всего за срок:")} {formatRub(total, total % 100 !== 0)} ₽</p>
                     {b.comment && <p className="bcard__comment">{b.comment}</p>}
 
                     <div className="ccard__actions bcard__actions">
                       <button
                         type="button"
                         className={mobile ? 'bcard__icon' : 'btn btn--ghost'}
-                        aria-label={mobile ? 'Править бюджет' : undefined}
+                        aria-label={mobile ? tr("Править бюджет") : undefined}
                         onClick={() => setEditing({ open: true, kind, budget: b })}
                       >
-                        {mobile ? <Icon name="pencil" /> : 'Править'}
+                        {mobile ? <Icon name="pencil" /> : tr("Править")}
                       </button>
                       <button
                         type="button"
                         className={mobile ? 'bcard__icon bcard__icon--delete' : 'btn btn--danger'}
-                        aria-label={mobile ? 'Удалить бюджет' : undefined}
+                        aria-label={mobile ? tr("Удалить бюджет") : undefined}
                         onClick={async () => {
                           await budgetsApi.remove(b.id);
                           await load();
                         }}
                       >
-                        {mobile ? <Icon name="trash" /> : 'Удалить'}
+                        {mobile ? <Icon name="trash" /> : tr("Удалить")}
                       </button>
                     </div>
                   </article>
@@ -215,7 +206,7 @@ export function BudgetEditor({
     setCategoryId(b?.categoryId ?? target?.categoryId ?? null);
     setProportional(b?.proportional ?? false);
     setPeriodKind(b?.periodKind ?? target?.periodKind ?? 'month');
-    setAmountText(b ? String(b.amountKopeks / 100).replace('.', ',') : '');
+    setAmountText(b ? decimal(String(b.amountKopeks / 100)) : '');
     setStartInput(b?.validFrom ?? target?.from ?? null);
     setMonthStart((b?.periodKind ?? target?.periodKind ?? 'month') === 'month' && (!b || b.validFrom.endsWith('-01')));
     setEndInput(b && (b.periodKind === 'custom' || periodOf(b.validTo, b.periodKind).to !== b.validTo) ? b.validTo : null);
@@ -275,7 +266,7 @@ export function BudgetEditor({
       }
       onSaved();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось сохранить бюджет');
+      setError(e instanceof Error ? e.message : tr("Не удалось сохранить бюджет"));
     } finally {
       setBusy(false);
     }
@@ -286,8 +277,8 @@ export function BudgetEditor({
   return (
     <SlideOver
       open={state.open}
-      title={state.budget ? 'Правка бюджета' : 'Установка бюджета'}
-      subtitle={state.kind === 'expense' ? 'Расходы' : 'Доходы'}
+      title={state.budget ? tr("Правка бюджета") : tr("Установка бюджета")}
+      subtitle={state.kind === 'expense' ? tr("Расходы") : tr("Доходы")}
       onClose={onClose}
       footer={
         <button
@@ -296,23 +287,23 @@ export function BudgetEditor({
           disabled={busy || !canSave}
           onClick={() => void save()}
         >
-          Сохранить
+          {tr("Сохранить")}
         </button>
       }
     >
       {error && <p className="error">{error}</p>}
 
-      {target && <p className="field">Категория расходов <strong>{target.name}</strong></p>}
+      {target && <p className="field">{tr("Категория расходов")} <strong>{target.name}</strong></p>}
       {!state.budget && !target && (
         <div className="field">
-          <span>На что ставим</span>
+          <span>{tr("На что ставим")}</span>
           <div className="opform__chips">
             <button
               type="button"
               className={`chip${categoryId === null ? ' chip--on' : ''}`}
               onClick={() => setCategoryId(null)}
             >
-              В целом
+              {tr("В целом")}
             </button>
             {kindCategories.map((c) => (
               <button
@@ -335,7 +326,7 @@ export function BudgetEditor({
       )}
 
       <div className="field">
-        <span>Длина периода</span>
+        <span>{tr("Длина периода")}</span>
         <div className="segmented budget-period-options">
           {PERIODS.map((p) => (
             <button
@@ -352,7 +343,7 @@ export function BudgetEditor({
       </div>
 
       <label className="field">
-        <span>{custom ? 'Сумма за весь период, рублей' : 'Сумма на один период, рублей'}</span>
+        <span>{custom ? tr("Сумма за весь период, рублей") : tr("Сумма на один период, рублей")}</span>
         <div className="opform__amount">
           <input inputMode="decimal" value={amountText} onChange={(e) => setAmountText(e.target.value)} />
           <span className="opform__rub" aria-hidden="true">₽</span>
@@ -360,17 +351,17 @@ export function BudgetEditor({
       </label>
 
       <div className="field">
-        <label htmlFor="budget-start">{monthStart ? 'Месяц начала' : 'Дата начала'}</label>
+        <label htmlFor="budget-start">{monthStart ? tr("Месяц начала") : tr("Дата начала")}</label>
         <input id="budget-start" type={monthStart ? 'month' : 'date'} value={monthStart ? validFrom.slice(0, 7) : validFrom}
           onChange={e => setStartInput(monthStart && e.target.value ? e.target.value + '-01' : e.target.value)} />
         {!custom && <button type="button" className="budget-date-mode" onClick={() => {
           if (!monthStart && validFrom) setStartInput(validFrom.slice(0, 7) + '-01');
           setMonthStart(!monthStart);
-        }}>{monthStart ? 'Выбрать точную дату' : 'Выбрать месяц'}</button>}
+        }}>{monthStart ? tr("Выбрать точную дату") : tr("Выбрать месяц")}</button>}
       </div>
       {!custom && (
         <label className="field">
-          <span>Срок действия, периодов</span>
+          <span>{tr("Срок действия, периодов")}</span>
           <input
             type="number"
             min={1}
@@ -381,26 +372,26 @@ export function BudgetEditor({
         </label>
       )}
       {state.kind === 'expense' && <label className="distribution-option"><input type="checkbox" checked={proportional}
-        onChange={e => setProportional(e.target.checked)} />Пропорциональное распределение</label>}
-      {firstDayPlan !== undefined && <p>План на {validFrom.split('-').reverse().join('.')} — {formatRub(firstDayPlan,firstDayPlan % 100 !== 0)} ₽</p>}
-      <label className="field"><span>Дата окончания включительно</span>
+        onChange={e => setProportional(e.target.checked)} />{tr("Пропорциональное распределение")}</label>}
+      {firstDayPlan !== undefined && <p>{tr("План на")} {displayDate(validFrom)} — {formatRub(firstDayPlan,firstDayPlan % 100 !== 0)} ₽</p>}
+      <label className="field"><span>{tr("Дата окончания включительно")}</span>
         <input type="date" value={isDateStr(validTo) ? validTo : ''} min={validFrom || undefined}
           onChange={e => setEndInput(e.target.value)} /></label>
-      {validFrom && validTo && validTo < validFrom && <p className="error" role="alert">Дата окончания раньше даты начала.</p>}
-      {!custom && endInput === null && !validCount && <p className="error">Укажите от 1 до 520 периодов.</p>}
+      {validFrom && validTo && validTo < validFrom && <p className="error" role="alert">{tr("Дата окончания раньше даты начала.")}</p>}
+      {!custom && endInput === null && !validCount && <p className="error">{tr("Укажите от 1 до 520 периодов.")}</p>}
 
       <label className="field">
-        <span>Комментарий</span>
+        <span>{tr("Комментарий")}</span>
         <textarea rows={4} value={comment} onChange={(e) => setComment(e.target.value)} />
       </label>
 
       {/* Человек вводит сумму на месяц и сразу видит, во что это выльется
           за весь срок. Без этой строки «месяц» и «год» легко перепутать. */}
       {validDates && <p className="budgets__preview">
-        С {validFrom.split('-').reverse().join('.')} по {validTo.split('-').reverse().join('.')}.
-        {' '}Всего за срок {formatRub(total, total % 100 !== 0)} ₽.
+        {tr("С")} {displayDate(validFrom)} {tr("по")} {displayDate(validTo)}.
+        {' '}{tr("Всего за срок")} {formatRub(total, total % 100 !== 0)} ₽.
         {!custom && (periodOf(validFrom, periodKind).from !== validFrom || periodOf(validTo, periodKind).to !== validTo) &&
-          ' Неполный календарный период учтён пропорционально дням.'}
+          tr(" Неполный календарный период учтён пропорционально дням.")}
       </p>}
     </SlideOver>
   );

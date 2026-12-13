@@ -25,7 +25,7 @@ try {
   if (!response.ok || !health.ok || health.db !== 'up') throw new Error('Запустите MasterMoney на компьютере.');
   const manifest = readFileSync(join(folder, 'AndroidManifest.xml'), 'utf8');
   const version = manifest.match(/android:versionName="([^"]+)"/)[1];
-  const apk = join(folder, 'releases', `Money-Save-${version}.apk`);
+  const apk = join(folder, 'releases', `MasterMoney-${version}.apk`);
   if (!existsSync(apk)) throw new Error('Установочный файл APK отсутствует.');
   const run = (...args) => execFileSync(adb, ['-s', serial, ...args], { stdio: 'inherit', windowsHide: true });
   run('install', '-r', apk);

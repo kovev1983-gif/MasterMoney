@@ -17,6 +17,7 @@ const profileSchema = z.object({
   photoId: z.string().uuid().nullable().optional(),
   assistantPhotoId: z.string().uuid().nullable().optional(),
   settings: z.object({
+    language: z.enum(['ru','en']).optional(),
     expenseCategoryIconsOnly: z.boolean().optional(),
     hiddenMobileTabs: z.array(z.enum(['entry','expenses','dashboard','budgets','ask'])).max(5).optional(),
     backgroundColor: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),

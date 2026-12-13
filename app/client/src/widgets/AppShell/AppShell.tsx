@@ -1,3 +1,5 @@
+import { tr } from '../../shared/i18n/index.ts';
+import { SupportWallet } from './SupportWallet.tsx';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { SECTIONS } from './sections.ts';
 import { Icon } from './Icon.tsx';
@@ -35,7 +37,7 @@ function ShellBody() {
 
   return (
     <div className="shell">
-      <nav className="bar" aria-label="Разделы">
+      <nav className="bar" aria-label={tr("Разделы")}>
         <img className="bar__mark" src="/app-icons/master.svg" alt="MasterMoney"/>
         {SECTIONS.map((section) => (
           <NavLink
@@ -60,7 +62,7 @@ function ShellBody() {
           <div className="header__stats">
             {shell.stats.length === 0 ? (
               <div className="stat">
-                <span className="stat__label">Показатели месяца</span>
+                <span className="stat__label">{tr("Показатели месяца")}</span>
                 <span className="stat__value">—</span>
               </div>
             ) : (
@@ -80,21 +82,22 @@ function ShellBody() {
               type="button"
               className="drafts"
               onClick={() => shell.setDraftsPanelOpen(true)}
-              title="Непроведённые операции"
+              title={tr("Непроведённые операции")}
             >
               <span className="drafts__count">{shell.drafts}</span>
-              <span className="drafts__label">непроведённых</span>
+              <span className="drafts__label">{tr("непроведённых")}</span>
             </button>
           )}
 
           <div className="header__actions">
-            <NavLink to="/mobile/" className="mobile-entry" aria-label="Мобильная версия" title="Мобильная версия">
+            <SupportWallet />
+            <NavLink to="/mobile/" className="mobile-entry" aria-label={tr("Мобильная версия")} title={tr("Мобильная версия")}>
               <Icon name="phone" />
             </NavLink>
             <button
               type="button"
               className="round round--expense"
-              title="Записать расход"
+              title={tr("Записать расход")}
               onClick={() => quickAdd('expense')}
             >
               −
@@ -102,7 +105,7 @@ function ShellBody() {
             <button
               type="button"
               className="round round--income"
-              title="Записать доход"
+              title={tr("Записать доход")}
               onClick={() => quickAdd('income')}
             >
               +

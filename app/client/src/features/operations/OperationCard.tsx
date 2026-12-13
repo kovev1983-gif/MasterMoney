@@ -1,6 +1,6 @@
+import { tr, formatRub, weightLevel } from '../../shared/i18n/index.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Category, Operation, Person } from '@msave/shared';
-import { formatRub, weightLevel } from '@msave/shared';
 import { usePhoto } from '../../shared/api/photos.ts';
 import { play } from '../../shared/sound/sounds.ts';
 
@@ -155,15 +155,15 @@ export function OperationCard({
           onClick={() => void toggle()}
           disabled={phase !== 'idle'}
         >
-          {posted ? 'Отменить' : 'Провести'}
+          {posted ? tr("Отменить") : tr("Провести")}
         </button>
         {onEdit && (
           <button type="button" className="btn btn--ghost" onClick={onEdit}>
-            Править
+            {tr("Править")}
           </button>
         )}
         {onDelete && (
-          <button type="button" className="btn btn--danger" onClick={onDelete} title="Удалить операцию">
+          <button type="button" className="btn btn--danger" onClick={onDelete} title={tr("Удалить операцию")}>
             ✕
           </button>
         )}

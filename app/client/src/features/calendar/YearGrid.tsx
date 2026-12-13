@@ -1,6 +1,6 @@
+import { tr, language, formatRub, monthName } from '../../shared/i18n/index.ts';
 import { useEffect, useState } from 'react';
 import type { FlowKind } from '@msave/shared';
-import { formatRub, monthName } from '@msave/shared';
 import { Radar } from '../charts/Radar.tsx';
 import { reportApi, today as todayStr, type ReportResponse, type YearResponse } from '../../shared/api/money.ts';
 
@@ -38,8 +38,8 @@ export function YearGrid({
                     type="button"
                     className="ycard__flip"
                     onClick={() => setFlipped(month.from)}
-                    title="Показать диаграмму по категориям"
-                    aria-label="Перевернуть карточку"
+                    title={tr("Показать диаграмму по категориям")}
+                    aria-label={tr("Перевернуть карточку")}
                   >
                     ⟳
                   </button>
@@ -48,7 +48,7 @@ export function YearGrid({
                 <div className="ycard__figures">
                   <span className="ycard__fact">{formatRub(month.totals.fact)} ₽</span>
                   <span className="ycard__plan">
-                    {month.totals.plan > 0 ? `план ${formatRub(month.totals.plan)} ₽` : 'без бюджета'}
+                    {month.totals.plan > 0 ? tr("план {0} ₽", formatRub(month.totals.plan)) : tr("без бюджета")}
                   </span>
                   {month.totals.plan > 0 && (
                     <span className={`ycard__dev ycard__dev--${month.totals.behind ? 'bad' : 'good'}`}>
@@ -75,7 +75,7 @@ export function YearGrid({
                     type="button"
                     className="ycard__flip"
                     onClick={() => setFlipped(null)}
-                    aria-label="Перевернуть обратно"
+                    aria-label={tr("Перевернуть обратно")}
                   >
                     ⟲
                   </button>
@@ -110,7 +110,7 @@ function MonthRadar({ anchor, kind }: { anchor: string; kind: FlowKind }) {
     };
   }, [anchor]);
 
-  if (!report) return <p className="ycard__loading">Считаем…</p>;
+  if (!report) return <p className="ycard__loading">{tr("Считаем…")}</p>;
 
   const side = kind === 'expense' ? report.expense : report.income;
   const names = new Map(report.categories.map((c) => [c.id, c]));
@@ -126,7 +126,7 @@ function MonthRadar({ anchor, kind }: { anchor: string; kind: FlowKind }) {
     raw: c.fact,
   }));
 
-  if (!axes.length) return <p className="ycard__loading">Операций за месяц нет</p>;
+  if (!axes.length) return <p className="ycard__loading">{tr("Операций за месяц нет")}</p>;
 
   return <Radar axes={axes} />;
 }

@@ -1,6 +1,6 @@
+import { tr, formatRub } from '../../shared/i18n/index.ts';
 import { useCallback, useEffect, useState } from 'react';
 import type { Category, Operation, Person } from '@msave/shared';
-import { formatRub } from '@msave/shared';
 import { SlideOver } from '../../widgets/SlideOver/SlideOver.tsx';
 import { OperationCard } from './OperationCard.tsx';
 import { classifierApi, operationsApi } from '../../shared/api/money.ts';
@@ -64,22 +64,22 @@ export function DraftsPanel({
   return (
     <SlideOver
       open={open}
-      title="Непроведённые операции"
+      title={tr("Непроведённые операции")}
       subtitle={
         operations.length
-          ? `${operations.length} шт., расходов на ${formatRub(Math.max(0, total))} ₽`
-          : 'Все операции проведены'
+          ? tr("{0} шт., расходов на {1} ₽", operations.length, formatRub(Math.max(0, total)))
+          : tr("Все операции проведены")
       }
       onClose={onClose}
       footer={
         operations.length > 0 ? (
           <button type="button" className="btn btn--primary" onClick={() => void postAll()}>
-            Провести все за все дни
+            {tr("Провести все за все дни")}
           </button>
         ) : undefined
       }
     >
-      {dates.length === 0 && <p className="opform__empty">Черновиков нет.</p>}
+      {dates.length === 0 && <p className="opform__empty">{tr("Черновиков нет.")}</p>}
 
       {dates.map((date) => (
         <section key={date} className="daypanel__list">

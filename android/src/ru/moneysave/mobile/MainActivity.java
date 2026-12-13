@@ -47,6 +47,23 @@ public final class MainActivity extends Activity {
     private int versionCode;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean checkingUpdate;
+    private String updateVersion;
+
+    boolean english() {
+        return "en".equals(preferences.getString("language", "ru"));
+    }
+
+    String text(String ru, String en) { return english() ? en : ru; }
+
+    void setLanguage(String language) {
+        if (!"en".equals(language) && !"ru".equals(language)) return;
+        preferences.edit().putString("language", language).apply();
+        if (updateVersion != null) setUpdateLabel();
+    }
+
+    private void setUpdateLabel() {
+        updateButton.setText(text("Обновить приложение до ", "Update app to ") + updateVersion);
+    }
     private final Runnable checkRelease = new Runnable() {
         @Override public void run() {
             if (!checkingUpdate) {
@@ -56,7 +73,8 @@ public final class MainActivity extends Activity {
                     mainHandler.post(() -> {
                         checkingUpdate = false;
                         if (isDestroyed() || isFinishing() || newer == null) return;
-                        updateButton.setText("Обновить приложение до " + newer);
+                        updateVersion = newer;
+                        setUpdateLabel();
                         updateButton.setVisibility(View.VISIBLE);
                         updateButton.setOnClickListener(v -> openUpdate(newer));
                     });
@@ -141,10 +159,10 @@ public final class MainActivity extends Activity {
     }
 
     private void openUpdate(String version) {
-        Uri url = Uri.parse(SITE + "/downloads/Money-Save-" + version + ".apk");
+        Uri url = Uri.parse(SITE + "/downloads/MasterMoney-" + version + ".apk");
         try { startActivity(new Intent(Intent.ACTION_VIEW, url)); }
         catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "Для загрузки обновления нужен браузер", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, text("Для загрузки обновления нужен браузер", "A browser is required to download updates."), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -200,25 +218,25 @@ public final class MainActivity extends Activity {
         brand.setCompoundDrawablesRelative(mark, null, null, null);
         brand.setCompoundDrawablePadding(dp(10));
         form.addView(brand);
-        form.addView(label(error.isEmpty() ? "Подключение к бюджету" : error, 17, false));
+        form.addView(label(error.isEmpty() ? text("Подключение к бюджету", "Connect to your budget") : error, 17, false));
         EditText address = new EditText(this);
         address.setSingleLine(true);
         address.setId(View.generateViewId());
         address.setHint("https://");
         address.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         if (!USB.equals(origin)) address.setText(origin);
-        TextView title = label("Адрес сайта", 15, true);
+        TextView title = label(text("Адрес сайта", "Website address"), 15, true);
         title.setLabelFor(address.getId());
         form.addView(title);
         form.addView(address);
-        form.addView(button("Открыть бюджет", v -> {
+        form.addView(button(text("Открыть бюджет", "Open budget"), v -> {
             String server = siteOrigin(address.getText().toString().trim());
-            if (server == null) address.setError("Введите HTTPS-адрес сайта MasterMoney");
+            if (server == null) address.setError(text("Введите HTTPS-адрес сайта MasterMoney", "Enter the HTTPS address of your MasterMoney website."));
             else openBudget(server, null);
         }));
-        form.addView(label("Проверка с компьютером", 15, true));
-        form.addView(label("Подключите телефон кабелем и запустите на компьютере скрипт подключения по USB.", 15, false));
-        form.addView(button("Подключиться по USB", v -> openBudget(USB, null)));
+        form.addView(label(text("Проверка с компьютером", "Test with a computer"), 15, true));
+        form.addView(label(text("Подключите телефон кабелем и запустите на компьютере скрипт подключения по USB.", "Connect your phone with a cable and run the USB connection script on your computer."), 15, false));
+        form.addView(button(text("Подключиться по USB", "Connect via USB"), v -> openBudget(USB, null)));
     }
 
     private static String siteOrigin(String value) {
@@ -262,7 +280,7 @@ public final class MainActivity extends Activity {
                 try { startActivityForResult(pick, PICK_PHOTO); }
                 catch (ActivityNotFoundException e) {
                     finishPhoto(null);
-                    Toast.makeText(MainActivity.this, "Не удалось открыть выбор фотографии", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, text("Не удалось открыть выбор фотографии", "Could not open the photo picker."), Toast.LENGTH_LONG).show();
                 }
                 return true;
             }
@@ -304,8 +322,8 @@ public final class MainActivity extends Activity {
     private void showFailure(WebView failed) {
         failed.post(() -> {
             if (web == failed) showConnection(USB.equals(origin)
-                ? "Компьютер недоступен. Проверьте кабель, USB-подключение и запуск MasterMoney."
-                : "Сайт недоступен. Проверьте интернет и адрес сервера.");
+                ? text("Компьютер недоступен. Проверьте кабель, USB-подключение и запуск MasterMoney.", "Cannot reach your computer. Check the USB connection and make sure MasterMoney is running.")
+                : text("Сайт недоступен. Проверьте интернет и адрес сервера.", "Website unavailable. Check your connection and the server address."));
         });
     }
 

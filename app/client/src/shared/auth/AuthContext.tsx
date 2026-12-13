@@ -1,9 +1,10 @@
+import { tr, applyLanguage, useLanguage } from '../i18n/index.ts';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { LoginResponse, User } from '@msave/shared';
 import { ApiRequestError, authApi, setSession, setSessionLostHandler } from '../api/client.ts';
 import { PinGate } from './DevicePin.tsx';
-import { bankSession } from '../banks.ts';
+import { apkVersion, bankCommand, bankSession } from '../banks.ts';
 
 interface SessionValue {
   user: User | null;
@@ -28,6 +29,10 @@ interface SessionValue {
 const SessionContext = createContext<SessionValue | null>(null);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const language = useLanguage();
+  useEffect(() => {
+    if (apkVersion >= 6) bankCommand('language', language);
+  }, [language]);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [locked, setLocked] = useState(false);
@@ -41,6 +46,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [user?.id, locked, loading, unavailable]);
 
   const acceptSession = useCallback((data: LoginResponse) => {
+    if (data.user.settings.language) applyLanguage(data.user.settings.language);
     setSession(data);
     setUser(data.user);
     setPasswordless(!!data.passwordless);
@@ -144,9 +150,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   if (unavailable) return <div className="gate">
     <div className="gate__card">
-      <h1 className="gate__title">Нет связи с сервером</h1>
-      <p role="status">Восстановим вход, как только появится связь.</p>
-      <button className="submit" onClick={() => setAttempt(n => n + 1)}>Повторить</button>
+      <h1 className="gate__title">{tr("Нет связи с сервером")}</h1>
+      <p role="status">{tr("Восстановим вход, как только появится связь.")}</p>
+      <button className="submit" onClick={() => setAttempt(n => n + 1)}>{tr("Повторить")}</button>
     </div>
   </div>;
 
@@ -159,6 +165,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
 export function useSession(): SessionValue {
   const value = useContext(SessionContext);
-  if (!value) throw new Error('useSession вызван вне SessionProvider');
+  if (!value) throw new Error(tr("useSession вызван вне SessionProvider"));
   return value;
 }

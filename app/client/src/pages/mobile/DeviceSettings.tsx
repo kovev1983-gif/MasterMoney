@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 import { useState } from 'react';
 import { useSession } from '../../shared/auth/AuthContext.tsx';
 import { PinField } from '../../shared/auth/DevicePin.tsx';
@@ -21,7 +22,7 @@ export function DeviceSettings() {
   async function save() {
     if (busy) return;
     if (!pinEnabled && pin !== repeat) {
-      setError('PIN-коды не совпадают');
+      setError(tr("PIN-коды не совпадают"));
       setRepeat('');
       return;
     }
@@ -33,41 +34,41 @@ export function DeviceSettings() {
     } catch (e) {
       setPin('');
       setRepeat('');
-      setError(e instanceof ApiRequestError ? e.message : 'Не удалось сохранить. Проверьте соединение.');
+      setError(e instanceof ApiRequestError ? e.message : tr("Не удалось сохранить. Проверьте соединение."));
     } finally {
       setBusy(false);
     }
   }
 
-  if (passwordless) return <p>На этом сервере включён автоматический вход без пароля.</p>;
+  if (passwordless) return <p>{tr("На этом сервере включён автоматический вход без пароля.")}</p>;
 
   return <>
     <div className="settings-group">
-      <button type="button" role="switch" aria-checked={pinEnabled} aria-label="Запрашивать PIN-код"
+      <button type="button" role="switch" aria-checked={pinEnabled} aria-label={tr("Запрашивать PIN-код")}
         className="settings-row" disabled={busy} onClick={() => editing ? reset() : setEditing(true)}>
-        <strong>Запрашивать PIN-код</strong>
+        <strong>{tr("Запрашивать PIN-код")}</strong>
         <span className="pin-switch" aria-hidden="true" />
       </button>
       {editing && <form className="pin-form" onSubmit={event => { event.preventDefault(); void save(); }}>
-        <PinField label={pinEnabled ? 'Текущий PIN-код' : 'Новый PIN-код из 4 цифр'} value={pin} onChange={setPin} autoFocus />
-        {!pinEnabled && <PinField label="Повторите PIN-код" value={repeat} onChange={setRepeat} />}
+        <PinField label={pinEnabled ? tr("Текущий PIN-код") : tr("Новый PIN-код из 4 цифр")} value={pin} onChange={setPin} autoFocus />
+        {!pinEnabled && <PinField label={tr("Повторите PIN-код")} value={repeat} onChange={setRepeat} />}
         {error && <p role="alert" className="error">{error}</p>}
         <button className="submit" disabled={busy || pin.length !== 4 || (!pinEnabled && repeat.length !== 4)}>
-          {pinEnabled ? 'Отключить PIN-код' : 'Включить PIN-код'}
+          {pinEnabled ? tr("Отключить PIN-код") : tr("Включить PIN-код")}
         </button>
-        <button type="button" className="pin-link" disabled={busy} onClick={reset}>Отмена</button>
+        <button type="button" className="pin-link" disabled={busy} onClick={reset}>{tr("Отмена")}</button>
       </form>}
     </div>
     <p className="pin-note" role="status">{pinEnabled
-      ? 'На этом устройстве PIN-код нужен при запуске и после сворачивания приложения.'
-      : 'На этом устройстве приложение открывается сразу, без PIN-кода.'}</p>
+      ? tr("На этом устройстве PIN-код нужен при запуске и после сворачивания приложения.")
+      : tr("На этом устройстве приложение открывается сразу, без PIN-кода.")}</p>
     {!editing && <>
       <button type="button" className="pin-link" disabled={busy} onClick={async () => {
         setBusy(true);
         try { await signOut(); }
-        catch { setError('Не удалось выйти. Проверьте соединение.'); }
+        catch { setError(tr("Не удалось выйти. Проверьте соединение.")); }
         finally { setBusy(false); }
-      }}>Выйти из аккаунта {user?.login}</button>
+      }}>{tr("Выйти из аккаунта")} {user?.login}</button>
       {error && <p role="alert" className="error">{error}</p>}
     </>}
   </>;

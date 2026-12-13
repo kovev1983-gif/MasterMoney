@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 import type { IconName } from './Icon.tsx';
 
 /**
@@ -11,12 +12,12 @@ export interface Section {
 }
 
 export const SECTIONS: readonly Section[] = [
-  { path: '/', title: 'Календарь', icon: 'calendar' },
-  { path: '/expenses', title: 'Реестр расходов', icon: 'ledger' },
-  { path: '/classifier', title: 'Классификатор', icon: 'classifier' },
-  { path: '/budgets', title: 'Бюджеты', icon: 'budget' },
-  { path: '/report', title: 'Отчёт', icon: 'report' },
-  { path: '/news', title: 'Новости', icon: 'news' },
-  { path: '/assistant', title: 'Ассистент', icon: 'assistant' },
-  { path: '/profile', title: 'Личный кабинет', icon: 'profile' },
+  { path: '/', get title() { return tr("Календарь"); }, icon: 'calendar' },
+  { path: '/expenses', get title() { return tr("Реестр расходов"); }, icon: 'ledger' },
+  { path: '/classifier', get title() { return tr("Классификатор"); }, icon: 'classifier' },
+  { path: '/budgets', get title() { return tr("Бюджеты"); }, icon: 'budget' },
+  { path: '/report', get title() { return tr("Отчёт"); }, icon: 'report' },
+  { path: '/news', get title() { return tr("Новости"); }, icon: 'news' },
+  { path: '/assistant', get title() { return tr("Ассистент"); }, icon: 'assistant' },
+  { path: '/profile', get title() { return tr("Личный кабинет"); }, icon: 'profile' },
 ];

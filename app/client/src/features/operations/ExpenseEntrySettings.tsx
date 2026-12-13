@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 import { useState } from 'react';
 import { useSession } from '../../shared/auth/AuthContext.tsx';
 import { meApi } from '../../shared/api/client.ts';
@@ -15,16 +16,16 @@ export function ExpenseEntrySettings() {
       const { user: saved } = await meApi.patch({ settings: { expenseCategoryIconsOnly: next } });
       setUser(saved);
     } catch {
-      setError('Не удалось сохранить вид категорий. Попробуйте ещё раз.');
+      setError(tr("Не удалось сохранить вид категорий. Попробуйте ещё раз."));
     } finally {
       setPending(null);
     }
   }
 
   return <><fieldset className="expense-choice-options" disabled={pending !== null}>
-    <legend>Вид категорий при записи расхода</legend>
+    <legend>{tr("Вид категорий при записи расхода")}</legend>
     <div className="settings-group">
-      {['Значок и название', 'Только значок'].map((label, i) => (
+      {[tr("Значок и название"), tr("Только значок")].map((label, i) => (
         <label className="settings-row" key={label}>
           <strong>{label}</strong>
           <input type="radio" name="expense-category-display" checked={iconsOnly === (i === 1)}

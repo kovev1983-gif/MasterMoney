@@ -1,3 +1,5 @@
+import { tr } from '../../shared/i18n/index.ts';
+import { SupportWallet } from '../../widgets/AppShell/SupportWallet.tsx';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
 import { today } from '../../shared/api/money.ts';
@@ -19,7 +21,7 @@ import './mobile.css';
 export function MobilePage() {
   const { screen } = useParams();
   const dashboard = screen === 'dashboard';
-  const titles: Record<string, string> = { dashboard: 'Дашборд', ask: 'Спросить', settings: 'Настройки', budgets: 'Лимиты и цели', expenses:'Реестр расходов' };
+  const titles: Record<string, string> = { dashboard: tr("Дашборд"), ask: tr("Спросить"), settings: tr("Настройки"), budgets: tr("Лимиты и цели"), expenses:tr("Реестр расходов") };
   const {user, locked} = useSession();
   const bankCount = useBanks()?.pending.length ?? 0;
   const tabs = mobileTabs.filter(t => !user?.settings.hiddenMobileTabs?.includes(t.id));
@@ -75,21 +77,22 @@ export function MobilePage() {
     <div style={background} className={'pocket wallpaper' + (screen === 'ask' ? ' pocket-chat' : '')}>
       <header className="pocket-brand">
         <img className="pocket-wordmark" src="/app-icons/master-money.svg" alt="MasterMoney"/>
-        <NavLink className="brand-settings" to="/mobile/settings" aria-label="Настройки" title="Настройки"><Icon name="settings" /></NavLink>
+        <SupportWallet mobile />
+        <NavLink className="brand-settings" style={{ marginLeft: 0 }} to="/mobile/settings" aria-label={tr("Настройки")} title={tr("Настройки")}><Icon name="settings" /></NavLink>
         {!androidApp && !installed && <button type="button" className="pocket-install" aria-expanded={installHelp}
-          aria-label="На экран Домой" title="На экран Домой" disabled={prompting} onClick={addShortcut}><Icon name="phone" /><span>На экран Домой</span></button>}
+          aria-label={tr("На экран Домой")} title={tr("На экран Домой")} disabled={prompting} onClick={addShortcut}><Icon name="phone" /><span>{tr("На экран Домой")}</span></button>}
       </header>
       {installHelp && <aside className="pocket-help">
-        <strong>Добавить ярлык</strong>
-        {dashboard && <p>Чтобы ярлык открывал форму расхода, сначала перейдите на <Link to="/mobile/">экран записи</Link>.</p>}
-        <p>На iPhone нажмите в Safari «Поделиться» → «На экран Домой», выберите «Открыть как веб-приложение» и нажмите «Добавить».</p>
-        <p>На Android откройте меню Chrome → «Добавить на главный экран».</p>
+        <strong>{tr("Добавить ярлык")}</strong>
+        {dashboard && <p>{tr("Чтобы ярлык открывал форму расхода, сначала перейдите на")} <Link to="/mobile/">{tr("экран записи")}</Link>.</p>}
+        <p>{tr("На iPhone нажмите в Safari «Поделиться» → «На экран Домой», выберите «Открыть как веб-приложение» и нажмите «Добавить».")}</p>
+        <p>{tr("На Android откройте меню Chrome → «Добавить на главный экран».")}</p>
       </aside>}
-      <main className="pocket-content" aria-label={screen ? titles[screen] : 'Запись'}>
-        {screen === 'settings' && <h1 className="pocket-settings-title">Настройки</h1>}
+      <main className="pocket-content" aria-label={screen ? titles[screen] : tr("Запись")}>
+        {screen === 'settings' && <h1 className="pocket-settings-title">{tr("Настройки")}</h1>}
         <div hidden={!!screen}>
           {bankCount > 0 && <Link className="bank-link" to="/mobile/settings?section=banks">
-            <Icon name="bank"/> Операции на проверку <b>{bankCount}</b><span aria-hidden="true">›</span>
+            <Icon name="bank"/> {tr("Операции на проверку")} <b>{bankCount}</b><span aria-hidden="true">›</span>
           </Link>}
           <ExpenseEntry today={date} active={!screen} corrected={corrected} revision={revision} onSaved={() => setRevision(n => n + 1)} />
         </div>
@@ -99,7 +102,7 @@ export function MobilePage() {
         {screen === 'budgets' && <BudgetsPage mobile />}
         {screen === 'ask' && <AssistantPage mobile />}
       </main>
-      {tabs.length > 0 && <nav className="pocket-nav" aria-label="Мобильные разделы" style={{gridTemplateColumns:'repeat('+tabs.length+', minmax(0,1fr))'}}>
+      {tabs.length > 0 && <nav className="pocket-nav" aria-label={tr("Мобильные разделы")} style={{gridTemplateColumns:'repeat('+tabs.length+', minmax(0,1fr))'}}>
         {tabs.map(t => <NavLink key={t.id} to={t.path} end><Icon name={t.icon} />{t.label}</NavLink>)}
       </nav>}
     </div>

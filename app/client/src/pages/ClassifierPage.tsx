@@ -1,3 +1,5 @@
+import symbolNames from '../shared/i18n/symbols.json';
+import { tr, language } from '../shared/i18n/index.ts';
 import { useCallback, useEffect, useState } from 'react';
 import type { Category, FlowKind, Importance, IncomeSource, Person, Symbol as SymbolRecord } from '@msave/shared';
 import { classifierApi, photosApi } from '../shared/api/money.ts';
@@ -18,9 +20,9 @@ const PALETTE = [
 ];
 
 const IMPORTANCE: { value: Importance; label: string }[] = [
-  { value: 'high', label: 'Очень важная' },
-  { value: 'normal', label: 'Нормальная' },
-  { value: 'low', label: 'Неважная' },
+  { value: 'high', get label() { return tr("Очень важная"); } },
+  { value: 'normal', get label() { return tr("Нормальная"); } },
+  { value: 'low', get label() { return tr("Неважная"); } },
 ];
 
 type Tab = 'expense' | 'income' | 'sources' | 'persons';
@@ -48,7 +50,11 @@ export function ClassifierPage({ initialTab = 'expense', singleSection = false }
       classifierApi.persons(),
     ]);
     setCategories(c.categories);
-    setSymbols(s.symbols);
+    setSymbols(language() === 'en' ? s.symbols.map(icon => ({
+        ...icon,
+        title: (symbolNames as Record<string, string>)[icon.id] ?? icon.id.replaceAll('_', ' '),
+        keywords: icon.keywords + ' ' + icon.id + ' ' + icon.title,
+      })) : s.symbols);
     setSources(sr.sources);
     setPersons(p.persons);
   }, []);
@@ -69,7 +75,7 @@ export function ClassifierPage({ initialTab = 'expense', singleSection = false }
         setRemoving({ category, operations: details?.operations ?? 0 });
         return;
       }
-      setError(e instanceof Error ? e.message : 'Не удалось удалить категорию');
+      setError(e instanceof Error ? e.message : tr("Не удалось удалить категорию"));
     }
   }
 
@@ -79,16 +85,16 @@ export function ClassifierPage({ initialTab = 'expense', singleSection = false }
     <div className="clspage">
       {!singleSection && <div className="segmented">
         <button type="button" className={tab === 'expense' ? 'segmented__on' : ''} onClick={() => setTab('expense')}>
-          Категории расходов
+          {tr("Категории расходов")}
         </button>
         <button type="button" className={tab === 'income' ? 'segmented__on' : ''} onClick={() => setTab('income')}>
-          Категории доходов
+          {tr("Категории доходов")}
         </button>
         <button type="button" className={tab === 'sources' ? 'segmented__on' : ''} onClick={() => setTab('sources')}>
-          Источники дохода
+          {tr("Источники дохода")}
         </button>
         <button type="button" className={tab === 'persons' ? 'segmented__on' : ''} onClick={() => setTab('persons')}>
-          Люди
+          {tr("Люди")}
         </button>
       </div>}
 
@@ -101,7 +107,7 @@ export function ClassifierPage({ initialTab = 'expense', singleSection = false }
             className="btn btn--primary clspage__add"
             onClick={() => setEditor({ open: true, category: null, kind: tab })}
           >
-            Завести категорию
+            {tr("Завести категорию")}
           </button>
 
           <div className="cards">
@@ -121,22 +127,22 @@ export function ClassifierPage({ initialTab = 'expense', singleSection = false }
                     {IMPORTANCE.find((i) => i.value === c.importance)?.label}
                   </span>
                   <span className="ccard__ops">
-                    {c.operationsCount ?? 0} {plural(c.operationsCount ?? 0, 'операция', 'операции', 'операций')}
+                    {c.operationsCount ?? 0} {plural(c.operationsCount ?? 0, tr("операция"), tr("операции"), tr("операций"))}
                   </span>
                 </div>
                 <div className="ccard__actions">
                   <button type="button" className="btn btn--ghost" onClick={() => setEditor({ open: true, category: c, kind: c.kind })}>
-                    Править
+                    {tr("Править")}
                   </button>
                   <button type="button" className="btn btn--danger" onClick={() => void remove(c)}>
-                    Удалить
+                    {tr("Удалить")}
                   </button>
                 </div>
               </article>
             ))}
             {shown.length === 0 && (
               <p className="opform__empty">
-                Категорий пока нет. Заведите первую — без неё нельзя записать операцию.
+                {tr("Категорий пока нет. Заведите первую — без неё нельзя записать операцию.")}
               </p>
             )}
           </div>
@@ -145,7 +151,7 @@ export function ClassifierPage({ initialTab = 'expense', singleSection = false }
 
       {tab === 'sources' && (
         <SimpleList
-          title="Источник дохода"
+          title={tr("Источник дохода")}
           items={sources.filter((s) => !s.archived).map((s) => ({ id: s.id, name: s.name }))}
           onCreate={async (name) => {
             await classifierApi.createSource(name);
@@ -181,17 +187,16 @@ export function ClassifierPage({ initialTab = 'expense', singleSection = false }
 
       <SlideOver
         open={removing !== null}
-        title="Категория используется"
+        title={tr("Категория используется")}
         subtitle={
           removing
-            ? `На неё ссылается ${removing.operations} ${plural(removing.operations, 'операция', 'операции', 'операций')}`
+            ? tr("На неё ссылается {0} {1}", removing.operations, plural(removing.operations, tr("операция"), tr("операции"), tr("операций")))
             : ''
         }
         onClose={() => setRemoving(null)}
       >
         <p className="opform__empty">
-          Выберите категорию, на которую перенести эти операции. Без переноса удалить нельзя:
-          иначе записи остались бы без категории и выпали бы из всех отчётов.
+          {tr("Выберите категорию, на которую перенести эти операции. Без переноса удалить нельзя: иначе записи остались бы без категории и выпали бы из всех отчётов.")}
         </p>
         <div className="opform__chips">
           {removing &&
@@ -262,7 +267,7 @@ function CategoryEditor({
       }
       onSaved();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось сохранить');
+      setError(e instanceof Error ? e.message : tr("Не удалось сохранить"));
     } finally {
       setBusy(false);
     }
@@ -271,24 +276,24 @@ function CategoryEditor({
   return (
     <SlideOver
       open={state.open}
-      title={state.category ? 'Правка категории' : 'Новая категория'}
-      subtitle={state.kind === 'expense' ? 'Расходы' : 'Доходы'}
+      title={state.category ? tr("Правка категории") : tr("Новая категория")}
+      subtitle={state.kind === 'expense' ? tr("Расходы") : tr("Доходы")}
       onClose={onClose}
       footer={
         <button type="button" className="btn btn--primary" disabled={!name.trim() || busy} onClick={() => void save()}>
-          Сохранить
+          {tr("Сохранить")}
         </button>
       }
     >
       {error && <p className="error">{error}</p>}
 
       <label className="field">
-        <span>Название</span>
+        <span>{tr("Название")}</span>
         <input value={name} onChange={(e) => setName(e.target.value)} autoFocus />
       </label>
 
       <div className="field">
-        <span>Цвет</span>
+        <span>{tr("Цвет")}</span>
         <div className="palette">
           {PALETTE.map((c) => (
             <button
@@ -297,7 +302,7 @@ function CategoryEditor({
               className={`palette__dot${color === c ? ' palette__dot--on' : ''}`}
               style={{ background: c }}
               onClick={() => setColor(c)}
-              aria-label={`Цвет ${c}`}
+              aria-label={tr("Цвет {0}", c)}
             />
           ))}
           {/* Своя пипетка рядом с палитрой: ТЗ просит и палитру, и свободный
@@ -307,7 +312,7 @@ function CategoryEditor({
       </div>
 
       <div className="field">
-        <span>Важность</span>
+        <span>{tr("Важность")}</span>
         <div className="segmented">
           {IMPORTANCE.map((i) => (
             <button
@@ -323,14 +328,14 @@ function CategoryEditor({
       </div>
 
       <div className="field">
-        <span>Символ</span>
-        <input placeholder="Поиск по названию" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <span>{tr("Символ")}</span>
+        <input placeholder={tr("Поиск по названию")} value={search} onChange={(e) => setSearch(e.target.value)} />
         <div className="symbols">
           <button
             type="button"
             className={`symbols__cell${symbolId === null ? ' symbols__cell--on' : ''}`}
             onClick={() => setSymbolId(null)}
-            title="Без символа"
+            title={tr("Без символа")}
           >
             •
           </button>
@@ -385,7 +390,7 @@ function SimpleList({
           disabled={!draft.trim()}
           onClick={() => void onCreate(draft.trim()).then(() => setDraft(''))}
         >
-          Добавить
+          {tr("Добавить")}
         </button>
       </div>
 
@@ -400,12 +405,12 @@ function SimpleList({
                 }
               }}
             />
-            <button type="button" className="btn btn--danger" onClick={() => void onArchive(item.id)} title="Убрать из списка">
+            <button type="button" className="btn btn--danger" onClick={() => void onArchive(item.id)} title={tr("Убрать из списка")}>
               ✕
             </button>
           </li>
         ))}
-        {items.length === 0 && <p className="opform__empty">Список пуст.</p>}
+        {items.length === 0 && <p className="opform__empty">{tr("Список пуст.")}</p>}
       </ul>
     </div>
   );
@@ -417,7 +422,7 @@ function PersonList({ persons, onChanged }: { persons: Person[]; onChanged: () =
   return (
     <div className="simple">
       <div className="simple__add">
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Имя" />
+        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={tr("Имя")} />
         <button
           type="button"
           className="btn btn--primary"
@@ -428,7 +433,7 @@ function PersonList({ persons, onChanged }: { persons: Person[]; onChanged: () =
             await onChanged();
           }}
         >
-          Добавить
+          {tr("Добавить")}
         </button>
       </div>
 
@@ -438,7 +443,7 @@ function PersonList({ persons, onChanged }: { persons: Person[]; onChanged: () =
         ))}
         {persons.length === 0 && (
           <p className="opform__empty">
-            Список пуст. Здесь заводят тех, на кого тратим: ребёнок, жена, родители.
+            {tr("Список пуст. Здесь заводят тех, на кого тратим: ребёнок, жена, родители.")}
           </p>
         )}
       </div>
@@ -459,7 +464,7 @@ function PersonCard({ person, onChanged }: { person: Person; onChanged: () => Pr
       await classifierApi.updatePerson(person.id, { photoId });
       await onChanged();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось загрузить фотографию');
+      setError(e instanceof Error ? e.message : tr("Не удалось загрузить фотографию"));
     } finally {
       setBusy(false);
     }
@@ -467,7 +472,7 @@ function PersonCard({ person, onChanged }: { person: Person; onChanged: () => Pr
 
   return (
     <article className="pcard">
-      <label className="pcard__photo" title={'Фотография: ' + person.name}>
+      <label className="pcard__photo" title={tr("Фотография: ") + person.name}>
         {photo ? (
           <img src={photo} alt="" />
         ) : (
@@ -478,7 +483,7 @@ function PersonCard({ person, onChanged }: { person: Person; onChanged: () => Pr
         <input
           type="file"
           accept="image/*"
-          aria-label={'Фотография: ' + person.name}
+          aria-label={tr("Фотография: ") + person.name}
           className="pcard__file"
           disabled={busy}
           onChange={(e) => {
@@ -488,10 +493,10 @@ function PersonCard({ person, onChanged }: { person: Person; onChanged: () => Pr
         />
       </label>
 
-      {person.isSelf && <small>Вы</small>}
+      {person.isSelf && <small>{tr("Вы")}</small>}
       <input
         className="pcard__name"
-        aria-label="Имя человека"
+        aria-label={tr("Имя человека")}
         defaultValue={person.name}
         onBlur={async (e) => {
           if (e.target.value.trim() && e.target.value !== person.name) {
@@ -506,7 +511,7 @@ function PersonCard({ person, onChanged }: { person: Person; onChanged: () => Pr
       {!person.isSelf && <button
         type="button"
         className="btn btn--danger"
-        aria-label={'Убрать из списка: ' + person.name}
+        aria-label={tr("Убрать из списка: ") + person.name}
         onClick={async () => {
           await classifierApi.archivePerson(person.id);
           await onChanged();
@@ -520,6 +525,7 @@ function PersonCard({ person, onChanged }: { person: Person; onChanged: () => Pr
 
 /** Русское склонение после числа. */
 function plural(n: number, one: string, few: string, many: string): string {
+  if (language() === 'en') return n === 1 ? one : many;
   const mod10 = n % 10;
   const mod100 = n % 100;
   if (mod10 === 1 && mod100 !== 11) return one;

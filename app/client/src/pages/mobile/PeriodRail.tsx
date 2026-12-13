@@ -1,9 +1,10 @@
+import { tr, periodLabel } from '../../shared/i18n/index.ts';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { nextPeriod, periodLabel, periodOf, prevPeriod, type PeriodKind } from '@msave/shared';
+import { nextPeriod, periodOf, prevPeriod, type PeriodKind } from '@msave/shared';
 import { Icon } from '../../widgets/AppShell/Icon.tsx';
 
-export const periodNames = {week:'Неделя',month:'Месяц',quarter:'Квартал',year:'Год'};
-const shortMonths = ['янв.','февр.','март','апр.','май','июнь','июль','авг.','сент.','окт.','нояб.','дек.'];
+export const periodNames = {get week() { return tr("Неделя"); },get month() { return tr("Месяц"); },get quarter() { return tr("Квартал"); },get year() { return tr("Год"); }};
+const shortMonths = ['янв.','февр.','март','апр.','май','июнь','июль','авг.','сент.','окт.','нояб.','дек.'] as const;
 export function PeriodRail({date, kind, selected, onKind, onSelect}: {date:string;kind:PeriodKind;selected:string;
   onKind:(kind:PeriodKind) => void; onSelect:(from:string) => void}) {
   const rail = useRef<HTMLDivElement>(null);
@@ -47,13 +48,13 @@ export function PeriodRail({date, kind, selected, onKind, onSelect}: {date:strin
   }
   return <div className="period-control">
     <label className="period-pick"><Icon name="calendar"/><span>{periodNames[kind]} ▾</span>
-      <select aria-label="Выбрать период" value={kind} onChange={e => onKind(e.target.value as PeriodKind)}>
+      <select aria-label={tr("Выбрать период")} value={kind} onChange={e => onKind(e.target.value as PeriodKind)}>
         {Object.entries(periodNames).map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select></label>
-    <div className="period-rail" role="group" aria-label="Периоды дашборда" ref={rail} onScroll={scroll}>{periods.map(p =>
+    <div className="period-rail" role="group" aria-label={tr("Периоды дашборда")} ref={rail} onScroll={scroll}>{periods.map(p =>
       <button type="button" key={p.from} data-from={p.from} className={kind==='month'?'period-month':undefined}
         aria-label={periodLabel(p) + (kind==='week'?' '+p.from.slice(0,4):'')} aria-pressed={p.from===selected}
         onClick={e => { clearTimeout(timer.current); if (rail.current) selectChip(rail.current,e.currentTarget,true); }}>
-        {kind==='month' ? <><b>{shortMonths[Number(p.from.slice(5,7))-1]}</b><small>{p.from.slice(0,4)}</small></> :
+        {kind==='month' ? <><b>{tr(shortMonths[Number(p.from.slice(5,7))-1]!)}</b><small>{p.from.slice(0,4)}</small></> :
           <>{periodLabel(p)}{kind==='week' && <small>{p.from.slice(0,4)}</small>}</>}</button>)}</div>
   </div>;
 }

@@ -1,3 +1,5 @@
+import { LanguagePicker } from '../shared/i18n/LanguagePicker.tsx';
+import { tr } from '../shared/i18n/index.ts';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { authApi } from '../shared/api/client.ts';
@@ -23,7 +25,7 @@ export function LoginPage() {
       .catch(() => setCanRegister(false));
   }, []);
 
-  if (loading) return <div className="boot">Загружаем…</div>;
+  if (loading) return <div className="boot">{tr("Загружаем…")}</div>;
   if (user) return <Navigate to={destination} replace />;
 
   async function submit(e: React.FormEvent) {
@@ -34,7 +36,7 @@ export function LoginPage() {
       await signIn(login, password);
       navigate(destination, { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Не удалось войти');
+      setError(err instanceof Error ? err.message : tr("Не удалось войти"));
     } finally {
       setBusy(false);
     }
@@ -44,17 +46,18 @@ export function LoginPage() {
     <div className="gate">
       <form className="gate__card" onSubmit={submit}>
         <h1 className="gate__title"><img className="mm-logo" src="/app-icons/master-money.svg" alt="MasterMoney"/></h1>
-        <p className="gate__hint">Планирование и учёт личных финансов</p>
+        <p className="gate__hint">{tr("Планирование и учёт личных финансов")}</p>
+        <LanguagePicker guest />
 
         {error && <p className="error">{error}</p>}
 
         <label className="field">
-          <span>Логин</span>
+          <span>{tr("Логин")}</span>
           <input value={login} onChange={(e) => setLogin(e.target.value)} autoComplete="username" autoFocus />
         </label>
 
         <label className="field">
-          <span>Пароль</span>
+          <span>{tr("Пароль")}</span>
           <input
             type="password"
             value={password}
@@ -64,11 +67,11 @@ export function LoginPage() {
         </label>
 
         <button className="submit" type="submit" disabled={busy}>
-          {busy ? 'Входим…' : 'Войти'}
+          {busy ? tr("Входим…") : tr("Войти")}
         </button>
 
         {canRegister && (
-          <Link className="gate__register" to="/register" state={location.state}>Зарегистрироваться</Link>
+          <Link className="gate__register" to="/register" state={location.state}>{tr("Зарегистрироваться")}</Link>
         )}
       </form>
     </div>

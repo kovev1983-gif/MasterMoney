@@ -3,6 +3,7 @@ import { build } from 'esbuild';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const entry = `
+import { applyLanguage, language } from './client/src/shared/i18n/index.ts';
 import { createRoot } from 'react-dom/client';
 import { periodOf, dayFigures, periodTotals, forecast, addDays } from '@msave/shared';
 import { reportApi } from './client/src/shared/api/money.ts';
@@ -57,7 +58,21 @@ reportApi.get=async({today,anchor,period:kind})=>{
   }
   return {period,periodBalance:{asOf,openingKopeks,closingKopeks},categories,expense:side('expense'),income:side('income')};
 };
-createRoot(document.querySelector('main')).render(<MobileDashboard date={date} revision={0}/>);
+const root=createRoot(document.querySelector('main'));
+const toggle=document.querySelector('#language');
+function show(lang) {
+  applyLanguage(lang);
+  const en=lang==='en';
+  const names=en?['Groceries','Transport','Home','Leisure','Cafés','Health','Salary']:labels;
+  categories.forEach((c,i)=>{c.name=names[i]});
+  document.title=en?'MasterMoney · Dashboard demo':'MasterMoney · Демо дашборда';
+  document.querySelector('#caption').textContent=en?'Demo · 13 Dec 2026':'Демо · 13 дек 2026';
+  toggle.textContent=en?'Русский':'English';
+  toggle.setAttribute('lang',en?'ru':'en');
+  root.render(<MobileDashboard key={lang} date={date} revision={0}/>);
+}
+toggle.addEventListener('click',()=>show(language()==='ru'?'en':'ru'));
+show(language());
 `;
 const out = await build({
   stdin:{contents:entry,loader:'tsx',resolveDir:process.cwd()},jsx:'automatic',bundle:true,write:false,
@@ -71,9 +86,9 @@ const html=`<!doctype html><html lang="ru"><head><meta charset="UTF-8"/>
 <title>MasterMoney · Демо дашборда</title>
 <style>${bundle('.css')}
 body{background:#e9eefb}.pocket-brand{padding:13px 14px;justify-content:space-between}
-.pocket-brand svg{width:min(54%,195px)}.pocket-brand span{color:#536586;font-size:12px}
+.pocket-brand svg{width:min(52%,195px)}#language{color:#2943c3;background:#edf0ff;border:0;border-radius:12px;padding:9px 12px;font-size:14px;cursor:pointer}#caption{text-align:center;color:#536586;font-size:12px;margin:8px 0 0}
 .pocket{max-width:465px}.pocket-content{padding-bottom:40px}
-</style></head><body><div class="pocket"><header class="pocket-brand">${brand}<span>Демо · 13 дек 2026</span></header>
+</style></head><body><div class="pocket"><header class="pocket-brand">${brand}<button id="language" type="button"></button></header><div id="caption"></div>
 <main class="pocket-content"></main></div>
 <script>${bundle('.js').replaceAll('</script','<\\/script')}</script></body></html>`;
 await mkdir('../outputs',{recursive:true});

@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 /**
  * Радарная диаграмма по категориям (ТЗ 32:50, 44:42).
  *
@@ -26,7 +27,7 @@ const R_MAX = 104;
 export function Radar({ axes }: { axes: RadarAxis[] }) {
   const n = axes.length;
   if (n < 3) {
-    return <p className="radar__hint">Для диаграммы нужно хотя бы три категории</p>;
+    return <p className="radar__hint">{tr("Для диаграммы нужно хотя бы три категории")}</p>;
   }
 
   const angle = (i: number) => (Math.PI * 2 * i) / n - Math.PI / 2;
@@ -55,7 +56,7 @@ export function Radar({ axes }: { axes: RadarAxis[] }) {
 
   return (
     <div className="radar">
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="radar__svg" role="img" aria-label="Диаграмма по категориям">
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="radar__svg" role="img" aria-label={tr("Диаграмма по категориям")}>
         {/* Кольца: 50 %, 100 % и 150 % от бюджета */}
         {[0.5, 1, 1.4].map((ratio) => (
           <path key={ratio} d={ringPath(ratio)} className={ratio === 1 ? 'radar__ring radar__ring--plan' : 'radar__ring'} />
@@ -87,7 +88,7 @@ export function Radar({ axes }: { axes: RadarAxis[] }) {
 
       {!withFact && (
         <p className="radar__hint">
-          У части категорий бюджет не установлен, поэтому контур факта не строится
+          {tr("У части категорий бюджет не установлен, поэтому контур факта не строится")}
         </p>
       )}
     </div>

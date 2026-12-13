@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useLanguage } from './shared/i18n/index.ts';
 import { SessionProvider } from './shared/auth/AuthContext.tsx';
 import { ProtectedRoute } from './shared/auth/ProtectedRoute.tsx';
 import { AppShell } from './widgets/AppShell/AppShell.tsx';
@@ -16,6 +17,7 @@ import { MobilePage } from './pages/mobile/MobilePage.tsx';
 import { LegacyAndroidUpdate } from './pages/mobile/LegacyAndroidUpdate.tsx';
 
 export function App() {
+  useLanguage();
   return (
     <BrowserRouter>
       <SessionProvider>

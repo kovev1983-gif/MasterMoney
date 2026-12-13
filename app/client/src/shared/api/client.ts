@@ -1,3 +1,4 @@
+import { tr, systemText, language } from '../i18n/index.ts';
 import type { ApiError, LoginResponse, RegistrationState, User } from '@msave/shared';
 
 /**
@@ -34,7 +35,7 @@ export class ApiRequestError extends Error {
     message: string,
     readonly details?: unknown,
   ) {
-    super(message);
+    super(systemText(message));
     this.name = 'ApiRequestError';
   }
 }
@@ -90,9 +91,9 @@ function refreshOnce(): Promise<LoginResponse> {
   const version = sessionVersion;
   refreshInFlight = withSessionLock(async () => {
     const data = await requestRefresh();
-    if (version !== sessionVersion) throw new ApiRequestError(409, 'changed_session', 'Сессия изменилась');
+    if (version !== sessionVersion) throw new ApiRequestError(409, 'changed_session', tr("Сессия изменилась"));
     if (sessionUserId && data.user.id !== sessionUserId) {
-      throw new ApiRequestError(401, 'changed_user', 'На этом устройстве сменился пользователь');
+      throw new ApiRequestError(401, 'changed_user', tr("На этом устройстве сменился пользователь"));
     }
     setSession(data);
     return data;
@@ -103,7 +104,7 @@ function refreshOnce(): Promise<LoginResponse> {
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const sentToken = accessToken;
   const sentUserId = sessionUserId;
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { 'Accept-Language': language() };
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
@@ -139,7 +140,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
     throw new ApiRequestError(
       res.status,
       err?.code ?? 'unknown',
-      err?.message ?? `Ошибка запроса (${res.status})`,
+      err?.message ?? tr("Ошибка запроса ({0})", res.status),
       err?.details,
     );
   }
@@ -157,7 +158,7 @@ export const authApi = {
     name: string;
     password: string;
     passwordRepeat: string;
-  }) => api<LoginResponse>('/api/auth/register', { method: 'POST', body: { ...body, mobile } }),
+  }) => api<LoginResponse>('/api/auth/register', { method: 'POST', body: { ...body, mobile, language: language() } }),
 
   login: (login: string, password: string) =>
     api<LoginResponse>('/api/auth/login', { method: 'POST', body: { login, password, mobile } }),

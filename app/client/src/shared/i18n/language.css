@@ -1,0 +1,47 @@
+.mm-language {
+  max-width: 23rem;
+  min-width: 0;
+}
+.mm-language [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  gap: 4px;
+  background: #edf0fa;
+  border-radius: 16px;
+}
+.mm-language [role="group"] button {
+  line-height: 1.25;
+  font-family: inherit;
+  font-weight: 650;
+  font-size: 0.92rem;
+  min-height: 42px;
+  padding: 6px 10px;
+  color: #394875;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.mm-language [role="group"] button[aria-pressed="true"] {
+  color: #fff;
+  background: #2e43c9;
+  box-shadow: 0 2px 5px #172c7a24;
+}
+.mm-language [role="group"] button:focus-visible {
+  outline: 2px solid #142152;
+  outline-offset: 1px;
+}
+.mm-language [role="group"] button:disabled { cursor: wait; }
+.mm-language.is-guest { margin: 0 auto; width: min(100%, 15rem); }
+.mm-language.is-guest [role="group"] button { min-height: 36px; font-size: .835rem; }
+.mm-language [role="alert"] { color: #a21735; }
+.mobile-settings .mm-language { max-width: none; }
+:lang(en) .period-pick span { font-size: .75rem; }
+:lang(en) .pocket .pocket-nav a { min-width: 0; }
+@media (max-width: 380px) {
+  :lang(en) .pocket .pocket-nav a { font-size: .625rem; }
+}
+
+.profile__photo + .profile__hint { margin-top: 12px; line-height: 1.6; }
+.profile__hint .btn { margin-bottom: 5px; }

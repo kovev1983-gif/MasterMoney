@@ -1,5 +1,6 @@
+import { tr, decimal, formatRub } from '../../shared/i18n/index.ts';
 import type { DayFigures } from '@msave/shared';
-import { addDays, formatRub, startOfWeek } from '@msave/shared';
+import { addDays, startOfWeek } from '@msave/shared';
 
 /**
  * Большой календарь месяца (ТЗ 22:14–29:41).
@@ -12,7 +13,7 @@ import { addDays, formatRub, startOfWeek } from '@msave/shared';
  * На каждом дне четыре числа: слева факт за день и накопительно, справа план
  * за день и накопительно.
  */
-const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] as const;
 
 export function MonthGrid({
   month,
@@ -47,7 +48,7 @@ export function MonthGrid({
     <div className="cal">
       <div className="cal__weekdays">
         {WEEKDAYS.map((w) => (
-          <span key={w}>{w}</span>
+          <span key={tr(w)}>{tr(w)}</span>
         ))}
       </div>
 
@@ -95,7 +96,7 @@ export function MonthGrid({
                     .join(' ')}
                   onClick={() => onPickDay(date)}
                   onDoubleClick={() => onOpenDay(date)}
-                  title={outside ? undefined : 'Двойное нажатие — записать операцию'}
+                  title={outside ? undefined : tr("Двойное нажатие — записать операцию")}
                 >
                   <span className="day__number">{Number(date.slice(8, 10))}</span>
 
@@ -119,8 +120,8 @@ export function MonthGrid({
                       className={`day__trend day__trend--${figures.trendGood ? 'good' : 'bad'}`}
                       title={
                         figures.trendGood
-                          ? 'Отставание сокращается'
-                          : 'Отставание растёт по сравнению со вчера'
+                          ? tr("Отставание сокращается")
+                          : tr("Отставание растёт по сравнению со вчера")
                       }
                       aria-hidden="true"
                     >
@@ -135,8 +136,7 @@ export function MonthGrid({
       })}
 
       <p className="cal__legend">
-        Слева факт за день и накопительно {windowKind === 'week' ? 'с начала недели' : 'с начала месяца'},
-        справа план по бюджету за день и накопительно.
+        {tr("Слева факт за день и накопительно")} {windowKind === 'week' ? tr("с начала недели") : tr("с начала месяца")}{tr(", справа план по бюджету за день и накопительно.")}
       </p>
     </div>
   );
@@ -152,7 +152,7 @@ export function MonthGrid({
 function short(kopeks: number): string {
   const rub = Math.round(kopeks / 100);
   if (rub === 0) return '—';
-  if (Math.abs(rub) >= 1_000_000) return `${(rub / 1_000_000).toFixed(1).replace('.', ',')} млн`;
-  if (Math.abs(rub) >= 10_000) return `${(rub / 1000).toFixed(1).replace('.', ',')} т`;
+  if (Math.abs(rub) >= 1_000_000) return tr("{0} млн", decimal((rub / 1_000_000).toFixed(1)));
+  if (Math.abs(rub) >= 10_000) return tr("{0} т", decimal((rub / 1000).toFixed(1)));
   return formatRub(kopeks);
 }

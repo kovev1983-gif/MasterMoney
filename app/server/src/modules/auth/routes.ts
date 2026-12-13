@@ -42,6 +42,7 @@ const registerSchema = z
     name: z.string().trim().min(1, 'Укажите, как к вам обращаться').max(120),
     password: z.string().min(8, 'Пароль не короче восьми символов').max(200),
     passwordRepeat: z.string(),
+    language: z.enum(['ru', 'en']).optional(),
     mobile: z.boolean().optional(),
   })
   .refine((v) => v.password === v.passwordRepeat, {

@@ -1,6 +1,7 @@
+import { tr, decimal, formatRub, weightLevel } from '../../shared/i18n/index.ts';
 import { useMemo, useState } from 'react';
 import type { Category, FlowKind, IncomeSource, Operation, Person } from '@msave/shared';
-import { formatRub, kopeksFromInput, weightLevel } from '@msave/shared';
+import { kopeksFromInput } from '@msave/shared';
 import { MiniCalendar } from '../calendar/MiniCalendar.tsx';
 import { CategoryChoice } from './CategoryChoice.tsx';
 import type { OperationInput } from '../../shared/api/money.ts';
@@ -44,7 +45,7 @@ export function operationToForm(operation: Operation): OperationFormValue {
   return {
     kind: operation.kind,
     categoryId: operation.categoryId,
-    amountText: String(operation.amountKopeks / 100).replace('.', ','),
+    amountText: decimal(String(operation.amountKopeks / 100)),
     date: operation.date,
     sourceId: operation.sourceId,
     personId: operation.personId,
@@ -62,7 +63,7 @@ export function OperationForm({
   onSubmitAndPost,
   busy,
   error,
-  submitLabel = 'Сохранить',
+  submitLabel = tr("Сохранить"),
 }: {
   value: OperationFormValue;
   onChange: (next: OperationFormValue) => void;
@@ -110,7 +111,7 @@ export function OperationForm({
       {error && <p className="error">{error}</p>}
 
       <label className="field">
-        <span>Сумма, рублей</span>
+        <span>{tr("Сумма, рублей")}</span>
         <div className="opform__amount">
           <input
             inputMode="decimal"
@@ -131,9 +132,9 @@ export function OperationForm({
         value={kopeksToSlider(amountKopeks ?? 0)}
         onChange={(e) => {
           const kopeks = sliderToKopeks(Number(e.target.value));
-          set('amountText', String(kopeks / 100).replace('.', ','));
+          set('amountText', decimal(String(kopeks / 100)));
         }}
-        aria-label="Сумма ползунком"
+        aria-label={tr("Сумма ползунком")}
       />
 
       {level && (
@@ -143,7 +144,7 @@ export function OperationForm({
       )}
 
       <div className="field">
-        <span>Категория</span>
+        <span>{tr("Категория")}</span>
         <div className="opform__chips">
           {kindCategories.map((c) => (
             <CategoryChoice key={c.id} category={c} selected={value.categoryId === c.id}
@@ -151,15 +152,14 @@ export function OperationForm({
           ))}
           {kindCategories.length === 0 && (
             <p className="opform__empty">
-              Категорий {value.kind === 'expense' ? 'расходов' : 'доходов'} ещё нет. Заведите их
-              в классификаторе.
+              {tr("Категорий")} {value.kind === 'expense' ? tr("расходов") : tr("доходов")} {tr("ещё нет. Заведите их в классификаторе.")}
             </p>
           )}
         </div>
       </div>
 
       <div className="field">
-        <span>Дата проведения</span>
+        <span>{tr("Дата проведения")}</span>
         <button type="button" className="opform__date" onClick={() => setCalendarOpen((v) => !v)}>
           {value.date}
         </button>
@@ -176,12 +176,12 @@ export function OperationForm({
 
       {value.kind === 'income' ? (
         <label className="field">
-          <span>Источник</span>
+          <span>{tr("Источник")}</span>
           <select
             value={value.sourceId ?? ''}
             onChange={(e) => set('sourceId', e.target.value || null)}
           >
-            <option value="">Не указан</option>
+            <option value="">{tr("Не указан")}</option>
             {sources
               .filter((s) => !s.archived)
               .map((s) => (
@@ -193,12 +193,12 @@ export function OperationForm({
         </label>
       ) : (
         <label className="field">
-          <span>На кого потрачено</span>
+          <span>{tr("На кого потрачено")}</span>
           <select
             value={value.personId ?? ''}
             onChange={(e) => set('personId', e.target.value || null)}
           >
-            <option value="">Не указан</option>
+            <option value="">{tr("Не указан")}</option>
             {persons
               .filter((p) => !p.archived)
               .map((p) => (
@@ -211,19 +211,19 @@ export function OperationForm({
       )}
 
       <label className="field">
-        <span>Комментарий</span>
+        <span>{tr("Комментарий")}</span>
         {/* Десять строк — прямое требование ТЗ (41:11) */}
         <textarea
           rows={10}
           value={value.comment}
           onChange={(e) => set('comment', e.target.value)}
-          placeholder="Что это было и почему"
+          placeholder={tr("Что это было и почему")}
         />
       </label>
 
       {amountKopeks !== null && amountKopeks > 0 && (
         <p className="opform__preview">
-          {value.kind === 'expense' ? 'Расход' : 'Доход'} на {formatRub(amountKopeks, true)} ₽
+          {value.kind === 'expense' ? tr("Расход") : tr("Доход")} {tr("на")} {formatRub(amountKopeks, true)} ₽
         </p>
       )}
 
@@ -242,7 +242,7 @@ export function OperationForm({
           disabled={!valid || busy}
           onClick={() => onSubmitAndPost(build(true))}
         >
-          Сохранить и провести
+          {tr("Сохранить и провести")}
         </button>
       </div>
     </div>

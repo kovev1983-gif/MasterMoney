@@ -1,4 +1,5 @@
-import { formatRub } from '@msave/shared';
+import { tr, formatRub } from '../../shared/i18n/index.ts';
+
 
 /**
  * Прогресс-бар по категории (ТЗ 43:28, 49:49, 50:40).
@@ -44,7 +45,7 @@ export function ProgressBar({
         </span>
         <span className="pbar__numbers">
           <b>{formatRub(fact)} ₽</b>
-          {hasPlan ? ` из ${formatRub(plan)} ₽` : ' (без бюджета)'}
+          {hasPlan ? tr(" из {0} ₽", formatRub(plan)) : tr(" (без бюджета)")}
         </span>
       </div>
 
@@ -60,14 +61,14 @@ export function ProgressBar({
           <span
             className={`pbar__forecast${forecastOut ? ' pbar__forecast--out' : ''}`}
             style={{ left: `${forecastLeft}%` }}
-            title={`Прогноз к концу периода: ${formatRub(forecast!)} ₽`}
+            title={tr("Прогноз к концу периода: {0} ₽", formatRub(forecast!))}
           />
         )}
       </div>
 
       {showForecast && forecast !== null && (
         <span className={`pbar__forecastValue${forecastOut ? ' pbar__forecastValue--bad' : ''}`}>
-          прогноз {formatRub(forecast)} ₽
+          {tr("прогноз")} {formatRub(forecast)} ₽
           {forecastRatio !== null && ` (${Math.round(forecastRatio * 100)}%)`}
         </span>
       )}

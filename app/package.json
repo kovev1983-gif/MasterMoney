@@ -1,9 +1,9 @@
 {
-  "name": "money-save",
+  "name": "mastermoney",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Money-Save — планирование и учёт личных финансов",
+  "description": "MasterMoney — планирование и учёт личных финансов",
   "workspaces": [
     "packages/*",
     "server",
@@ -28,6 +28,7 @@
     "db:reset": "docker compose down -v && docker compose up -d db",
     "e2e": "node e2e/scenario.mjs",
     "e2e:api": "node e2e/api.mjs",
+    "e2e:language": "node e2e/language.mjs",
     "sber:trial": "tsx e2e/sber-api.ts",
     "readme:images": "node e2e/master-money.mjs --readme && node e2e/banks.mjs --readme",
     "demo": "node e2e/preview-money.mjs --release",

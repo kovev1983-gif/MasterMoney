@@ -6,6 +6,7 @@ export type UserRole = 'admin' | 'user';
 export type Gender = 'male' | 'female';
 
 export interface UserSettings {
+  language?: 'ru' | 'en';
   expenseCategoryIconsOnly?: boolean;
   hiddenMobileTabs?: string[];
   backgroundColor?: string;

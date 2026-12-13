@@ -1,6 +1,8 @@
+import { newsText } from '../shared/i18n/news.ts';
+import { tr, periodLabel } from '../shared/i18n/index.ts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { NewsItem, PeriodKind } from '@msave/shared';
-import { periodLabel, periodOf } from '@msave/shared';
+import { periodOf } from '@msave/shared';
 import { newsApi, today as todayStr } from '../shared/api/money.ts';
 
 /**
@@ -11,17 +13,17 @@ import { newsApi, today as todayStr } from '../shared/api/money.ts';
  * лента не переписывает сама себя, когда операции правят задним числом.
  */
 const PERIODS: { value: PeriodKind; label: string }[] = [
-  { value: 'week', label: 'неделю' },
-  { value: 'month', label: 'месяц' },
-  { value: 'quarter', label: 'квартал' },
-  { value: 'year', label: 'год' },
+  { value: 'week', get label() { return tr("неделю"); } },
+  { value: 'month', get label() { return tr("месяц"); } },
+  { value: 'quarter', get label() { return tr("квартал"); } },
+  { value: 'year', get label() { return tr("год"); } },
 ];
 
 const KIND_LABEL: Record<NewsItem['kind'], string> = {
-  summary: 'Сводка',
-  warning: 'Перерасход',
-  achievement: 'В плане',
-  note: 'Заметка',
+  get summary() { return tr("Сводка"); },
+  get warning() { return tr("Перерасход"); },
+  get achievement() { return tr("В плане"); },
+  get note() { return tr("Заметка"); },
 };
 
 export function NewsPage() {
@@ -49,7 +51,7 @@ export function NewsPage() {
       await newsApi.summary({ today, anchor: today, period });
       await load();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось собрать сводку');
+      setError(e instanceof Error ? e.message : tr("Не удалось собрать сводку"));
     } finally {
       setBusy(false);
     }
@@ -66,15 +68,15 @@ export function NewsPage() {
               className={period === p.value ? 'segmented__on' : ''}
               onClick={() => setPeriod(p.value)}
             >
-              За {p.label}
+              {tr("За")} {p.label}
             </button>
           ))}
         </div>
         <button type="button" className="btn btn--primary" disabled={busy} onClick={() => void publish()}>
-          Опубликовать сводку
+          {tr("Опубликовать сводку")}
         </button>
         <button type="button" className="btn btn--ghost" onClick={() => setNoteOpen((v) => !v)}>
-          Своя заметка
+          {tr("Своя заметка")}
         </button>
         <span className="news__period">{periodLabel(periodOf(today, period))}</span>
       </div>
@@ -82,13 +84,13 @@ export function NewsPage() {
       {noteOpen && (
         <div className="news__note">
           <input
-            placeholder="Заголовок"
+            placeholder={tr("Заголовок")}
             value={note.title}
             onChange={(e) => setNote({ ...note, title: e.target.value })}
           />
           <textarea
             rows={4}
-            placeholder="Текст"
+            placeholder={tr("Текст")}
             value={note.body}
             onChange={(e) => setNote({ ...note, body: e.target.value })}
           />
@@ -103,7 +105,7 @@ export function NewsPage() {
               await load();
             }}
           >
-            Опубликовать
+            {tr("Опубликовать")}
           </button>
         </div>
       )}
@@ -111,7 +113,9 @@ export function NewsPage() {
       {error && <p className="error">{error}</p>}
 
       <div className="news__feed">
-        {news.map((n) => (
+        {news.map((n) => {
+          const copy = newsText(n);
+          return (
           <article key={n.id} className={`ncard ncard--${n.kind}`}>
             <header className="ncard__head">
               <span className={`ncard__tag ncard__tag--${n.kind}`}>{KIND_LABEL[n.kind]}</span>
@@ -119,7 +123,7 @@ export function NewsPage() {
               <button
                 type="button"
                 className="ncard__remove"
-                aria-label="Удалить"
+                aria-label={tr("Удалить")}
                 onClick={async () => {
                   await newsApi.remove(n.id);
                   await load();
@@ -128,18 +132,19 @@ export function NewsPage() {
                 ✕
               </button>
             </header>
-            <h2 className="ncard__title">{n.title}</h2>
-            {n.body && <p className="ncard__body">{n.body}</p>}
+            <h2 className="ncard__title">{copy.title}</h2>
+            {n.body && <p className="ncard__body">{copy.body}</p>}
             {n.periodFrom && (
               <span className="ncard__period">
-                период {n.periodFrom} — {n.periodTo}
+                {tr("период")} {n.periodFrom} — {n.periodTo}
               </span>
             )}
           </article>
-        ))}
+          );
+        })}
         {news.length === 0 && (
           <p className="opform__empty">
-            Лента пуста. Опубликуйте первую сводку — она соберётся из ваших доходов и расходов.
+            {tr("Лента пуста. Опубликуйте первую сводку — она соберётся из ваших доходов и расходов.")}
           </p>
         )}
       </div>

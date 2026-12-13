@@ -1,3 +1,4 @@
+import { tr } from '../../shared/i18n/index.ts';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
@@ -51,7 +52,7 @@ export function SlideOver({
             <h2 className="slide__title">{title}</h2>
             {subtitle && <p className="slide__subtitle">{subtitle}</p>}
           </div>
-          <button type="button" className="slide__close" onClick={onClose} aria-label="Закрыть">
+          <button type="button" className="slide__close" onClick={onClose} aria-label={tr("Закрыть")}>
             ✕
           </button>
         </header>
