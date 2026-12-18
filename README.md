@@ -12,6 +12,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/kovev1983-gif/MasterMoney/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/kovev1983-gif/MasterMoney?style=flat-square&amp;logo=github&amp;label=Stars&amp;color=e0a527"></a>
+  <a href="https://github.com/kovev1983-gif/MasterMoney/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/kovev1983-gif/MasterMoney?style=flat-square&amp;logo=github&amp;label=Forks&amp;color=236b9c"></a>
   <a href="#github-activity" title="GitHub repository views in the last 14 days"><img alt="Views in the last 14 days, with the snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterMoney%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;label=Views%20%2814%20days%29&amp;logo=github&amp;cacheSeconds=3600"></a>
   <a href="mailto:kovev1983@gmail.com?subject=MasterMoney" title="Write to the MasterMoney maintainer"><img alt="Email the MasterMoney maintainer" src="https://img.shields.io/badge/Email-Contact-3349ce?style=flat-square&amp;logo=gmail&amp;logoColor=white"></a>
 </p>
@@ -19,7 +21,7 @@
 <p align="center">
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/kovev1983-gif/MasterMoney?style=flat-square&amp;logo=github&amp;label=release&amp;color=3349ce"></a>
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases"><img alt="Total MasterMoney APK downloads on GitHub" src="https://img.shields.io/github/downloads/kovev1983-gif/MasterMoney/MasterMoney.apk?style=flat-square&amp;logo=android&amp;logoColor=white&amp;label=APK%20downloads&amp;color=087762&amp;displayAssetName=false"></a>
-  <a href="#get-started"><img alt="Available in English and Russian" src="https://img.shields.io/badge/languages-EN%20%7C%20RU-225D9B?style=flat-square"></a>
+  <a href="https://money-save-pro.ru/"><img alt="Open the MasterMoney website" src="https://img.shields.io/badge/Website-Open%20app-3349ce?style=flat-square&amp;logo=googlechrome&amp;logoColor=white"></a>
   <a href="https://yoomoney.ru/fundraise/1M4QD2RR724.261213"><img alt="Donate to MasterMoney via YooMoney" src="https://img.shields.io/badge/Donate-YooMoney-7136D5?style=flat-square"></a>
 </p>
 
@@ -44,17 +46,17 @@ The dashboard shows both numbers. Switch to **Spending pace** to see where you�
   <a href="docs/images/en/pace.png"><img src="docs/images/en/pace.png" width="31%" alt="Spending pace with a month-end forecast of $5,935.31"></a>
 </p>
 
-Select any screenshot to enlarge it. [View the original Russian screenshots](https://github.com/kovev1983-gif/MasterMoney/tree/v0.6.0/docs/images).
+Select any screenshot to enlarge it.
 
 ## Get started
 
-- **Explore the dashboard.** [Download the offline demo](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney-demo.html) and open the HTML file in a browser. Use the button next to the logo to switch languages, then try **Spending pace** or **Limits**. The demo comes with its own sample data and needs no login or bank access.
+- **Explore the dashboard.** [Download the offline demo](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney-demo.html) and open the HTML file in a browser. Select **English** next to the logo, then try **Spending pace** or **Limits**. The demo comes with its own sample data and needs no login or bank access.
 - **Use a browser.** Open [the website](https://money-save-pro.ru/) or [the mobile interface](https://money-save-pro.ru/mobile/). You can add the mobile page to your home screen.
 - **Use Android.** Download [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/latest/download/MasterMoney.apk) for Android 8 or later. The app loads the web interface from the configured server. Use the same account on the phone and in the browser to share your ledger.
 
 > **[MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/tag/v0.6.1)** updates the app icon on Android and web shortcuts. Look for the white and gold M above a wallet and the word *money*. Install the signed APK over your current version to keep your settings.
 
-Choose **English** or **Russian** at sign-in. To switch later, open **Profile → App language** on desktop or **Settings → App language** on mobile. Your choice follows your account.
+Choose **English** at sign-in or in **Profile → App language** on desktop or **Settings → App language** on mobile. Your choice follows your account.
 
 ## Record a purchase or income
 
@@ -136,13 +138,13 @@ Choose category icons, show icons alone in the entry screen, rearrange your navi
 Add household members and photos in **Settings**. Use **Ask** to chat about your budget. When you enable this optional feature, the server sends your question and relevant financial context to DeepSeek. Avoid including sensitive details in notes or questions. The conversation below is an example.
 
 <p align="center">
-  <a href="docs/images/en/settings.png"><img src="docs/images/en/settings.png" width="38%" alt="Settings grouped by task"></a>
+  <a href="docs/images/en/settings.png"><img src="docs/images/en/settings.png?v=overview" width="38%" alt="Settings grouped by task"></a>
   <a href="docs/images/en/assistant.png"><img src="docs/images/en/assistant.png" width="38%" alt="Sample chat about the grocery budget after a $125 purchase"></a>
 </p>
 
 ## Support MasterMoney
 
-[Donate via YooMoney](https://yoomoney.ru/fundraise/1M4QD2RR724.261213) to support development of the budget planner, reports and Android app. The donation form is in Russian.
+[Donate via YooMoney](https://yoomoney.ru/fundraise/1M4QD2RR724.261213) to support development of the budget planner, reports and Android app.
 
 ## GitHub activity
 
@@ -191,7 +193,7 @@ With the local database running, start the isolated test stack in one terminal.
 npm run stack:test -- --password-login=on
 ```
 
-It uses `moneysave_test`, API port `3290` and web port `5390`. Use a second terminal in `app/` with Chrome installed to exercise the interface and regenerate the original Russian screenshots in `docs/images/`.
+It uses `moneysave_test`, API port `3290` and web port `5390`. Use a second terminal in `app/` with Chrome installed to exercise the interface and regenerate the reference screenshots in `docs/images/`.
 
 ```sh
 npm run e2e

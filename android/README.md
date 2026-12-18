@@ -1,47 +1,47 @@
-# MasterMoney для Android
+# MasterMoney for Android
 
-[Скачать MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk). В разделе **Настройки → Язык приложения** выберите **Русский** или **English**. Для компьютера эта настройка находится в личном кабинете. Выбор хранится в профиле. Интерфейс можно переключить уже на странице входа. В обеих версиях суммы указаны в рублях.
+[Download MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk). Select **English** on the sign-in screen or in **Settings → App language**. On desktop, use **Profile → App language**. Your account keeps the preference across devices.
 
-[Download MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk). Select **English** or **Русский** on the sign-in screen, then use **Settings → App language** on mobile or **Profile → App language** on desktop. Your account keeps the preference across devices. [Setup guide and notification privacy](../README.md#review-bank-notifications-on-android).
+The app loads its interface from the configured server. It requires Android 8 or later and an up-to-date Android System WebView. Notification import requires both a compatible APK and the current web interface. [See the overview](../README.md#review-bank-notifications-on-android).
 
-В [MasterMoney 0.5.0](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.5.0/MasterMoney.apk) добавлена поддержка импорта операций из уведомлений. Интерфейс загружается с выбранного сервера. Для работы раздела «Банки» нужны и эта версия APK, и обновлённый интерфейс на сервере. Приложению нужен Android 8 или новее и актуальный Android System WebView.
+## Bank notifications
 
-## Банки
+1. Check that your bank app sends push notifications for transactions.
+2. In MasterMoney, open **Settings → Transactions → Banks → Open Android settings**. Android notification access covers all apps. Enable it on your own phone only if you accept that scope.
+3. Return to MasterMoney, enable the banks you use and choose expenses, income or both for each bank. All banks are off by default. The main Android apps for SberBank, T-Bank, Alfa-Bank and VTB are supported. Other builds with different package identifiers may not be recognized.
+4. On **Entry**, open **Transactions to review**. Check the notification date, amount, category and note. Confirm or skip each entry. Skip both sides of a transfer between your own accounts.
 
-1. Проверьте в банковском приложении, что вам приходят PUSH об операциях.
-2. В MasterMoney откройте **Настройки → Операции → Банки → Открыть настройки Android**. Разрешение Android распространяется на уведомления всех приложений. Выдавайте его только на своём телефоне и только если согласны с таким доступом.
-3. Вернитесь к списку. Включите нужные банки и для каждого выберите расходы, доходы или оба варианта. По умолчанию все выключены. Поддержаны основные Android-приложения СберБанка, Т-Банка, Альфа-Банка и ВТБ. Другие сборки с отличающимися идентификаторами могут не распознаваться.
-4. На экране **Запись** нажмите **Операции на проверку**. Проверьте дату уведомления, сумму, категорию и комментарий. Подтвердите запись или пропустите. Если деньги перемещались между своими счетами, пропустите обе операции.
+Only newly received, recognized transaction notifications in RUB are supported. Formats can change. If the bank hides the amount, sends only an SMS or does not display a notification, enter the transaction manually. MasterMoney does not retrieve account history or request bank passwords. It does not store the original push text. Once confirmed, a normal transaction with your chosen note is saved to your budget server.
 
-Обрабатываются только новые распознанные уведомления в рублях. Форматы могут меняться. Если банк скрывает сумму, присылает только СМС или не показывает уведомление, добавьте запись вручную. Приложение не получает историю счёта и не просит банковский пароль. Исходный текст PUSH не сохраняется. После подтверждения обычная запись с выбранным вами комментарием сохраняется на сервере бюджета.
+Disabling a bank removes its pending suggestions. Signing out clears the queue and resets the bank selection. You can revoke notification access through **Manage access**. Transactions already saved to the budget remain available.
 
-При отключении банка удаляются его непроверенные операции. Выход из учётной записи удаляет всю очередь и сбрасывает выбор банков. Разрешение Android можно отозвать через **Управлять доступом**. Ранее сохранённые записи бюджета при этом остаются.
+### Test in an isolated environment
 
-### Проверка на изолированном стенде
+From `app/`, run `node e2e/banks.mjs` with the test stack on port `5390` and password sign-in enabled. The test simulates the Android bridge with fictional amounts.
 
-Из папки `app` выполните `node e2e/banks.mjs`, когда на порту 5390 работает тестовый стенд с входом по паролю. Тест имитирует канал Android с вымышленными суммами. В папке `android` можно выполнить `./tests/test-banks.ps1 -Serial emulator-5584`, указав номер запущенного тестового эмулятора. Скрипт проверяет парсер и очередь в отдельном тестовом пакете без банковских приложений. Для него подходят те же пути к JDK и SDK, что для сборщика.
+From `android/`, run `./tests/test-banks.ps1 -Serial emulator-5584`, replacing the serial with that of your test emulator. It checks the parser and queue in a separate test package without bank apps. Use the same JDK and SDK paths as the build script.
 
-## Первая проверка по USB
+## First USB connection
 
-Соберите приложение или сохраните [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk) как `android/releases/MasterMoney-0.6.1.apk`. Скрипт ищет ADB по переменным окружения `ADB`, `ANDROID_HOME` и `ANDROID_SDK_ROOT`, в стандартном каталоге Android Studio или в PATH. Нестандартный путь к корню Android SDK можно записать одной строкой в локальный файл `android/sdk.local`.
+Build the app or save [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk) as `android/releases/MasterMoney-0.6.1.apk`. The connection script looks for ADB through `ADB`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, the standard Android Studio directory or PATH. For a custom SDK location, put its root path on one line in the local file `android/sdk.local`.
 
-1. Откройте MasterMoney на компьютере по адресу `http://localhost:8082`.
-2. В параметрах разработчика на телефоне включите отладку по USB. Подключите кабель с передачей данных и подтвердите разрешение для этого компьютера.
-3. На компьютере дважды нажмите **Подключить телефон.cmd** в этой папке. Скрипт установит APK, соединит его с локальным сервером и откроет приложение. При запросе на телефоне подтвердите установку.
-4. При первом запуске нажмите **Подключиться по USB**. Записанный расход появится в том же бюджете, который открыт на компьютере. После отключения кабеля для возобновления связи снова запустите скрипт.
+1. Open MasterMoney on your computer at `http://localhost:8082`.
+2. Enable USB debugging in the phone's developer options. Connect a data cable and approve debugging for this computer.
+3. From `android/`, run `node connect-usb.mjs`. The script installs the APK, connects it to the local server and opens the app. Confirm installation on the phone if prompted.
+4. Select **Connect via USB** on first launch. Entries appear in the same budget as on the computer. Run the connection script again after reconnecting the cable.
 
-## Работа через сайт
+## Connect to your website
 
-При первом запуске приложение открывает money-save-pro.ru. Войдите с логином и паролем с сайта или нажмите **Зарегистрироваться**. Расходы сразу сохраняются в вашем бюджете на сервере. Чтобы изменить адрес, нажмите **Подключение** в шапке приложения или удерживайте значок приложения.
+On first launch, the app opens [money-save-pro.ru](https://money-save-pro.ru/). Sign in with your website account or select **Register**. Entries save to your budget on the server. To change the server address, open **Connection** in the app header or long-press the app icon.
 
-APK можно также перенести на телефон и открыть в приложении «Файлы». Если Android запросит разрешение на установку из этого источника, подтвердите его для «Файлов».
+You can also transfer the APK to your phone and open it in the Files app. If Android requests installation permission for that source, allow it for the app you use to open the APK.
 
-## Сборка и обновления
+## Build and update
 
-При открытии и каждые 30 минут работы приложение проверяет файл `/downloads/android.json` на money-save-pro.ru. Когда доступна новая версия, нажмите **Обновить приложение** и подтвердите установку скачанного APK в Android. В версии 0.1.0 кнопка копирует ссылку для браузера телефона.
+At launch and every 30 minutes, the app checks `/downloads/android.json` on money-save-pro.ru. When a newer version is available, select **Update app** and confirm installation in Android. Version 0.1.0 opens the download link in the phone's browser.
 
-В PowerShell 7 выполните `./build.ps1` с настроенными `JAVA_HOME` (JDK 21) и `ANDROID_HOME` (Android SDK Platform 36 и Build Tools 36.0.0). Для нестандартного расположения предусмотрены параметры `-Jdk`, `-AndroidJar` и `-BuildTools`.
+Use PowerShell 7 to run `./build.ps1` with `JAVA_HOME` pointing to JDK 21 and `ANDROID_HOME` pointing to Android SDK Platform 36 with Build Tools 36.0.0. For custom paths, pass `-Jdk`, `-AndroidJar` and `-BuildTools`.
 
-Идентификатор пакета — `ru.moneysave.mobile`. Версии задаются в `AndroidManifest.xml`. Для следующего выпуска увеличьте `versionCode` и используйте прежний ключ подписи. Сборщик создаёт его при первой сборке в `%LOCALAPPDATA%\Money-Save\AndroidSigning`. Пароль сохраняется с защитой Windows DPAPI для текущего пользователя. Этот ключ нужен для установки обновлений поверх текущего APK.
+The package identifier is `ru.moneysave.mobile`. Versions are set in `AndroidManifest.xml`. Increase `versionCode` for each release and retain the signing key. On the first build, the script creates the key in `%LOCALAPPDATA%\Money-Save\AndroidSigning`. Its password is protected with Windows DPAPI for the current user. The same key is required to install updates over an existing APK.
 
-На сервере обновлений сначала опубликуйте `MasterMoney-<версия>.apk` по пути `/downloads/`. Для обновления ранних версий сохраните вторую ссылку на тот же APK под именем `Money-Save-<версия>.apk`. Затем замените там `android.json` файлом из той же сборки через атомарное переименование. Кнопка обновления ведёт на APK версии, указанной в этом файле.
+On the update server, first publish `MasterMoney-<version>.apk` under `/downloads/`. For older app versions, keep a second link to the same APK named `Money-Save-<version>.apk`. Then replace `android.json` with the file from that build using an atomic rename. The update button downloads the APK version specified in that file.
