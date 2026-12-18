@@ -12,8 +12,12 @@
 </p>
 
 <p align="center">
+  <a href="#github-activity" title="GitHub repository views in the last 14 days"><img alt="Views in the last 14 days, with the snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterMoney%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;label=Views%20%2814%20days%29&amp;logo=github&amp;cacheSeconds=3600"></a>
+  <a href="mailto:kovev1983@gmail.com?subject=MasterMoney" title="Write to the MasterMoney maintainer"><img alt="Email the MasterMoney maintainer" src="https://img.shields.io/badge/Email-Contact-3349ce?style=flat-square&amp;logo=gmail&amp;logoColor=white"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/kovev1983-gif/MasterMoney?style=flat-square&amp;logo=github&amp;label=release&amp;color=3349ce"></a>
-  <a href="#github-activity"><img alt="GitHub repository views in the last 14 days, with the snapshot date" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkovev1983-gif%2FMasterMoney%2Fcodex%2Ftraffic%2Fviews.json&amp;style=flat-square&amp;cacheSeconds=3600"></a>
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases"><img alt="Total MasterMoney APK downloads on GitHub" src="https://img.shields.io/github/downloads/kovev1983-gif/MasterMoney/MasterMoney.apk?style=flat-square&amp;logo=android&amp;logoColor=white&amp;label=APK%20downloads&amp;color=087762&amp;displayAssetName=false"></a>
   <a href="#get-started"><img alt="Available in English and Russian" src="https://img.shields.io/badge/languages-EN%20%7C%20RU-225D9B?style=flat-square"></a>
   <a href="https://yoomoney.ru/fundraise/1M4QD2RR724.261213"><img alt="Donate to MasterMoney via YooMoney" src="https://img.shields.io/badge/Donate-YooMoney-7136D5?style=flat-square"></a>
@@ -142,7 +146,7 @@ Add household members and photos in **Settings**. Use **Ask** to chat about your
 
 ## GitHub activity
 
-The **repo views** badge shows [GitHub’s 14-day page view total](https://docs.github.com/en/rest/metrics/traffic#get-page-views) for this repository and the date of the snapshot. The count can decrease as older days leave the window. The daily refresh runs on the maintainer’s computer when available. Only the [aggregate count and date](https://github.com/kovev1983-gif/MasterMoney/blob/codex/traffic/views.json) are published. Maintainers can see the breakdown in [Insights → Traffic](https://github.com/kovev1983-gif/MasterMoney/graphs/traffic).
+The **Views (14 days)** badge shows [GitHub’s 14-day page view total](https://docs.github.com/en/rest/metrics/traffic#get-page-views) for this repository and the date of the snapshot. The count can decrease as older days leave the window. The daily refresh runs on the maintainer’s computer when available. Only the [aggregate count and date](https://github.com/kovev1983-gif/MasterMoney/blob/codex/traffic/views.json) are published. Maintainers can see the breakdown in [Insights → Traffic](https://github.com/kovev1983-gif/MasterMoney/graphs/traffic).
 
 **APK downloads** counts downloads of `MasterMoney.apk` across [GitHub releases](https://github.com/kovev1983-gif/MasterMoney/releases). Direct downloads from money-save-pro.ru, source archives and in-app updates are separate. A download does not confirm an installation.
 
