@@ -1,4 +1,5 @@
 import { tr } from '../../shared/i18n/index.ts';
+import { Brand } from './Brand.tsx';
 import { SupportWallet } from './SupportWallet.tsx';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { SECTIONS } from './sections.ts';
@@ -56,7 +57,7 @@ function ShellBody() {
 
       <div className="main">
         <header className="header">
-          <img className="mm-desktop-brand" src="/app-icons/master-money.svg" alt="MasterMoney"/>
+          <Brand className="mm-desktop-brand" />
           <h1 className="header__title">{current.title}</h1>
 
           <div className="header__stats">

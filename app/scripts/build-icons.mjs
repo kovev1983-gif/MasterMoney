@@ -8,12 +8,14 @@ const mark = await readFile(new URL('master.svg', web), 'utf8');
 // Standalone SVG images cannot depend on external symbols. Embed the same
 // mark before the existing lettering in both horizontal logos.
 const artwork = mark.split('</title>')[1].split('</svg>')[0].replace(/>\s+</g, '><').trim();
-for (const path of [new URL('master-money.svg', web), new URL('../../docs/brand/master-money-dark.svg', import.meta.url)]) {
-  const logo = await readFile(path, 'utf8');
-  const start = logo.indexOf('</title>') + '</title>'.length;
-  const end = logo.indexOf('<g transform="translate(80 16)">');
-  if (end < start) throw new Error('Missing MasterMoney lettering in ' + path);
-  await writeFile(path, logo.slice(0, start) + artwork + logo.slice(end));
+const word = await readFile(new URL('master-money.svg', web), 'utf8');
+const inverse = word.replaceAll('#12204C', '#F6F8FF').replaceAll('#965600', '#FFCC67');
+await writeFile(new URL('master-money-dark.svg', web), inverse);
+for (const [name, source] of [['light', word], ['dark', inverse]]) {
+  const lettering = source.split('</title>')[1].split('</svg>')[0];
+  const logo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 64" role="img" aria-label="MasterMoney"><title>MasterMoney</title>'
+    + artwork + '<g transform="translate(80 12)">' + lettering + '</g></svg>';
+  await writeFile(new URL('../../docs/brand/master-money-' + name + '.svg', import.meta.url), logo);
 }
 const browser = await chromium.launch();
 try {

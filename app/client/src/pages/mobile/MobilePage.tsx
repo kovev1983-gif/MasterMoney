@@ -1,4 +1,5 @@
 import { tr } from '../../shared/i18n/index.ts';
+import { Brand } from '../../widgets/AppShell/Brand.tsx';
 import { SupportWallet } from '../../widgets/AppShell/SupportWallet.tsx';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
@@ -76,7 +77,7 @@ export function MobilePage() {
   return (
     <div style={background} className={'pocket wallpaper' + (screen === 'ask' ? ' pocket-chat' : '')}>
       <header className="pocket-brand">
-        <img className="pocket-wordmark" src="/app-icons/master-money.svg" alt="MasterMoney"/>
+        <Brand className="pocket-wordmark" />
         <SupportWallet mobile />
         <NavLink className="brand-settings" style={{ marginLeft: 0 }} to="/mobile/settings" aria-label={tr("Настройки")} title={tr("Настройки")}><Icon name="settings" /></NavLink>
         {!androidApp && !installed && <button type="button" className="pocket-install" aria-expanded={installHelp}

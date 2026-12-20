@@ -679,5 +679,15 @@
   "слон": "elephant",
   "кабан": "boar",
   "капибара": "capybara",
-  "мышь": "mouse"
+  "мышь": "mouse",
+  "Оформление и темы": "Appearance and themes",
+  "Премиальные темы": "Premium themes",
+  "Светлая": "Light",
+  "Тёмная": "Dark",
+  "Как на устройстве": "System",
+  "Тема сохранена": "Theme saved",
+  "Не удалось сохранить тему": "Could not save the theme",
+  "Фон темы": "Theme background",
+  "Палитры MasterGraph": "MasterGraph palettes",
+  "Тема интерфейса": "Interface theme"
 }

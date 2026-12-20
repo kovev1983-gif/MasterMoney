@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { Brand } from '../../widgets/AppShell/Brand.tsx';
 import { useState } from 'react';
 import { ApiRequestError } from '../api/client.ts';
 
@@ -43,7 +44,7 @@ export function PinGate({ unlock, signOut }: {
       event.preventDefault();
       void submit(() => unlock(pin));
     }}>
-      <h1 className="gate__title"><img className="mm-logo" src="/app-icons/master-money.svg" alt="MasterMoney"/></h1>
+      <h1 className="gate__title"><Brand className="mm-logo" /></h1>
       <PinField label={tr("Введите PIN-код")} value={pin} onChange={setPin} autoFocus />
       {error && <p className="error" role="alert">{error}</p>}
       <button className="submit" disabled={busy || pin.length !== 4}>{tr("Открыть")}</button>

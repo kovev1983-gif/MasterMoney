@@ -1,4 +1,5 @@
 export * from './types.js';
+export * from './appearance.js';
 export * from './entities.js';
 export * from './money.js';
 export * from './weights.js';

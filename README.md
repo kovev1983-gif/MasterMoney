@@ -2,7 +2,7 @@
   <a href="https://money-save-pro.ru/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/master-money-dark.svg">
-      <img src="app/client/public/app-icons/master-money.svg" width="378" alt="MasterMoney">
+      <img src="docs/brand/master-money-light.svg" width="378" alt="MasterMoney">
     </picture>
   </a>
 </h1>
@@ -127,7 +127,7 @@ This feature does not request bank credentials, read SMS messages or download ac
 
 ## Make it yours
 
-Choose category icons, show icons alone in the entry screen, rearrange your navigation shortcuts and pick a background color, pattern or photo.
+Choose from eight premium MasterGraph themes, with light, dark and system modes. Your theme follows your account. You can also choose category icons, show icons alone in the entry screen, rearrange navigation shortcuts and pick a background color, pattern or photo.
 
 <p align="center">
   <a href="docs/images/en/categories.png"><img src="docs/images/en/categories.png" width="31%" alt="Managing categories and their icons"></a>

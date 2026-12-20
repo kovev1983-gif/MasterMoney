@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { requireOwnedReference } from '../../lib/ownedReference.js';
 import { z } from 'zod';
+import { COLOR_THEME_IDS, COLOR_MODE_IDS } from '@msave/shared';
 import { ah } from '../../middleware/asyncHandler.js';
 import { requireAuth } from '../../middleware/auth.js';
 import { badRequest, notFound, unauthorized } from '../../lib/errors.js';
@@ -17,10 +18,12 @@ const profileSchema = z.object({
   photoId: z.string().uuid().nullable().optional(),
   assistantPhotoId: z.string().uuid().nullable().optional(),
   settings: z.object({
+    colorTheme: z.enum(COLOR_THEME_IDS).optional(),
+    colorMode: z.enum(COLOR_MODE_IDS).optional(),
     language: z.enum(['ru','en']).optional(),
     expenseCategoryIconsOnly: z.boolean().optional(),
     hiddenMobileTabs: z.array(z.enum(['entry','expenses','dashboard','budgets','ask'])).max(5).optional(),
-    backgroundColor: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
+    backgroundColor: z.string().regex(/^#[0-9a-f]{6}$/i).nullable().optional(),
     backgroundPattern: z.enum(['plain','dots','dollars','rubles','coins','cards','chart','mix']).optional(),
     backgroundPhotoId: z.string().uuid().nullable().optional(),
   }).passthrough().optional(),

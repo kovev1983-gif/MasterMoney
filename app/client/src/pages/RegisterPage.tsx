@@ -1,4 +1,5 @@
 import { LanguagePicker } from '../shared/i18n/LanguagePicker.tsx';
+import { Brand } from '../widgets/AppShell/Brand.tsx';
 import { tr } from '../shared/i18n/index.ts';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -54,7 +55,7 @@ export function RegisterPage() {
   return (
     <div className="gate">
       <form className="gate__card" onSubmit={submit}>
-        <img className="mm-logo" src="/app-icons/master-money.svg" alt="MasterMoney"/>
+        <Brand className="mm-logo" />
         <h1 className="gate__title">{tr("Регистрация")}</h1>
         <p className="gate__hint">{tr("Создайте личный бюджет для телефона и компьютера.")}</p>
         <LanguagePicker guest />

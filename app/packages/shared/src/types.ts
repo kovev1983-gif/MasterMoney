@@ -6,10 +6,12 @@ export type UserRole = 'admin' | 'user';
 export type Gender = 'male' | 'female';
 
 export interface UserSettings {
+  colorTheme?: import('./appearance.js').ColorTheme;
+  colorMode?: import('./appearance.js').ColorMode;
   language?: 'ru' | 'en';
   expenseCategoryIconsOnly?: boolean;
   hiddenMobileTabs?: string[];
-  backgroundColor?: string;
+  backgroundColor?: string | null;
   backgroundPattern?: string;
   backgroundPhotoId?: string | null;
   /** Сторона панели навигации, на будущее. */

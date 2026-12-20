@@ -1,0 +1,88 @@
+/* Palettes adapted from the eight premium MasterGraph themes. */
+.mm-brand { display: inline-flex; align-items: center; gap: 8px; line-height: 0; flex-shrink: 0; }
+.mm-brand img { display: block; width: 100%; height: auto; }
+.mm-brand .mm-brand-symbol { width: 34px; height: 34px; flex: none; }
+.mm-brand-words { display: block; min-width: 0; flex: 1; }
+.mm-brand .mm-brand-dark { display: none; }
+html[data-mm-mode=dark] .mm-brand .mm-brand-light { display: none; }
+html[data-mm-mode=dark] .mm-brand .mm-brand-dark { display: block; }
+.mm-brand.mm-logo { display: flex; }
+.mm-desktop-brand { display: block; width: 155px; }
+.pocket-brand, .bar, .header, .pocket-nav, .report__bar { background: var(--surface); border-color: var(--border); }
+.pocket-nav a { color: var(--text-dim); }
+.pocket-brand .brand-settings.active, .bar__link--active, .bar__link--active:hover,
+.btn--primary, .submit, .gate .submit, .pocket-save, .assistant__input button,
+.segmented .segmented__on, .pocket .budgets__switch .segmented__on,
+.date-rail button[aria-pressed=true], .period-rail button[aria-pressed=true] { color: var(--on-brand); }
+.field input, .field select, .field textarea, .settings-row, .pocket-chips button,
+.date-rail button, .period-rail button, .person-choice, .person-open,
+.mm-insights, .pocket-breakdown, .pocket-metrics > div, .ccompare,
+.mm-chat-start button { background-color: var(--surface); color: var(--text); border-color: var(--border); }
+.period-pick, .date-calendar, .person-open { background: var(--brand-soft); color: var(--brand); border-color: var(--border); }
+.date-rail button[aria-pressed=true], .period-rail button[aria-pressed=true] { background: var(--brand-ink); }
+.pocket-chips button[aria-pressed=true] { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+.person-choice[aria-pressed=true], .person-open { background: var(--brand-soft); color: var(--text); border-color: var(--brand); }
+.person-avatar { background: var(--brand-soft); color: var(--brand); }
+.person-choice small { color: var(--text-dim); }
+.pocket-amount .pocket-kind { background: #ffffff12; }
+.pocket .mm-insights .mm-switch { background: var(--brand-soft); }
+.pocket .pocket-metrics > div:first-child dd { color: var(--green); }
+.mm-graph i { background: var(--mm-blue); border-color: var(--mm-lime); }
+.mm-keys span:first-child::before, .mm-keys .mm-dashed::before { border-color: var(--mm-lime); }
+.pocket .mm-insights .mm-switch button { color: var(--text); }
+.pocket .mm-insights .mm-switch button[aria-pressed=true] { background: var(--brand-ink); color: var(--on-brand); }
+.pocket .pocket-amount .pocket-kind.mm-switch button[aria-pressed=true] { background: var(--mm-lime); color: var(--mm-on-lime); }
+.mm-pulse .mm-switch button[aria-pressed=true] { color: var(--mm-on-lime); }
+.mm-pulse .mm-stamp time, .mm-pulse .mm-open, .mm-pulse .mm-open strong,
+.mm-pulse .mm-blank, .mm-pulse .mm-projection, .mm-pulse .mm-ticks { color: var(--mm-hero-ink); }
+.mobile-settings .settings-caption, .date-caption, .person-choice small { color: var(--text-dim); }
+.gate { background: radial-gradient(ellipse at 10% 5%,var(--brand-soft),transparent 65%),var(--bg); }
+.pocket-form .pocket-amount, .mm-pulse, .mm-ledger { color: var(--mm-hero-ink); }
+.pocket-amount label, .pocket-currency span, .pocket-currency input,
+.pocket-currency input::placeholder, .mm-entry-limit, .mm-ledger b, .mm-pulse strong { color: var(--mm-hero-ink); }
+.pocket-currency input { flex: 1; width: 0; }
+.pocket-currency { align-items: center; gap: 9px; border-bottom-color: #ffffff55; padding-bottom: 5px; }
+.pocket-amount .quick-save {
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px;
+  border: 1px solid #ffffff45; border-radius: 17px; color: var(--mm-on-lime);
+  background: var(--mm-lime); box-shadow: 0 5px 15px #00000024;
+  transition: transform .15s, opacity .15s;
+}
+.quick-save svg { width: 29px; height: 29px; }
+.quick-save:not(:disabled):active { transform: scale(.95); }
+.quick-save:disabled { opacity: .48; box-shadow: none; cursor: default; }
+.quick-save:focus-visible { outline: 3px solid var(--mm-hero-ink); outline-offset: 3px; }
+.pocket-amount .mm-switch button[aria-pressed=true] { color: var(--mm-on-lime); }
+.pocket-chat .assistant__talk { background: var(--mm-chat); }
+.assistant__talk .msg--assistant { background: var(--mm-chat-in); color: var(--mm-chat-in-ink); }
+.assistant__talk .msg--user { background: var(--mm-chat-out); color: var(--mm-chat-out-ink); }
+.theme-settings { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
+.theme-settings legend { font-size: 17px; font-weight: 700; padding: 0 0 12px; }
+.theme-mode { display: flex; gap: 4px; border-radius: 14px; padding: 4px; background: var(--brand-soft); }
+.theme-mode button { flex: 1; min-height: 40px; padding: 6px; border: 0; border-radius: 10px; background: none; color: var(--text); font-size: 13px; }
+.theme-mode button[aria-pressed=true] { background: var(--brand-ink); color: var(--on-brand); font-weight: 650; }
+.theme-caption { margin: 18px 0 10px; color: var(--text-dim); font-size: 12px; }
+.theme-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.theme-choice { padding: 7px; border: 2px solid var(--border); border-radius: 17px; min-width: 0; background: var(--surface); color: var(--text); text-align: left; }
+.theme-choice[aria-pressed=true] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+.theme-mini { display: grid; gap: 7px; padding: 10px; background: var(--theme-paper); border-radius: 11px; }
+.theme-mini > i { display: block; height: 32px; border-radius: 8px; background: var(--theme-gradient); position: relative; overflow: hidden; }
+.theme-mini > i::after { content: ''; position: absolute; bottom: 8px; left: 10px; width: 42%; height: 3px; border-radius: 3px; background: var(--theme-accent); }
+.theme-mini > span { display: flex; gap: 5px; }
+.theme-mini b { height: 18px; flex: 1; border-radius: 5px; background: var(--theme-card); border: 1px solid #8390a433; }
+.theme-name { display: flex; justify-content: space-between; align-items: center; gap: 5px; min-height: 35px; padding: 5px 4px 0; font-size: 13px; font-weight: 650; }
+.theme-name > span { color: var(--brand); }
+html[data-mm-mode=dark] .bcard, html[data-mm-mode=dark] .ccard,
+html[data-mm-mode=dark] .pcard, html[data-mm-mode=dark] .report__block,
+html[data-mm-mode=dark] .pocket-chips button, html[data-mm-mode=dark] dialog,
+html[data-mm-mode=dark] input, html[data-mm-mode=dark] textarea,
+html[data-mm-mode=dark] select { background-color: var(--surface); color: var(--text); border-color: var(--border); }
+html[data-mm-mode=dark] .pocket-currency input { background: none; color: var(--mm-hero-ink); }
+html[data-mm-mode=dark] .expense-budget-card { background: var(--surface); color: var(--text); }
+html[data-mm-mode=dark] .expense-budget-card[data-status=red] { border-color: #ff9eae; }
+@media (max-width:360px) {
+  .mm-brand .mm-brand-symbol { width: 29px; height: 29px; }
+  .pocket-amount .quick-save { width: 46px; height: 46px; border-radius: 15px; }
+  .pocket-currency input { font-size: 35px; }
+  .theme-name { font-size: 12px; }
+}

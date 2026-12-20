@@ -58,9 +58,9 @@ function Timeline({report, spending}: {report: ReportResponse; spending: boolean
         <path d={path(amounts)+' L'+x(end)+' 88 L'+x(0)+' 88Z'} fill={'url(#'+fill+')'}/>
         <g fill="none" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke">
           {budget.length > 0 && <path d={path(budget)} stroke="#8ee4ff" strokeWidth="2"/>}
-          <path d={path(amounts)} stroke="#d8fb69" strokeWidth="2.8"/>
-          {estimate !== null && <path d={'M'+x(end)+' '+y(amounts[end]!)+' L304 '+y(estimate)} stroke="#d8fb69" strokeWidth="2" strokeDasharray="4 5"/>}
-          <path d={'M'+x(index)+' 2V85'} stroke="#ffffffb3" strokeDasharray="3 3"/>
+          <path d={path(amounts)} stroke="var(--mm-lime)" strokeWidth="2.8"/>
+          {estimate !== null && <path d={'M'+x(end)+' '+y(amounts[end]!)+' L304 '+y(estimate)} stroke="var(--mm-lime)" strokeWidth="2" strokeDasharray="4 5"/>}
+          <path d={'M'+x(index)+' 2V85'} stroke="var(--mm-hero-ink)" strokeOpacity=".7" strokeDasharray="3 3"/>
         </g>
       </svg>
       <i style={{left:x(index)/3.08+'%',top:y(amounts[index]!)/.88+'%'}}/>

@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useLanguage } from './shared/i18n/index.ts';
+import { ThemeAppearance } from './shared/appearance/ThemeAppearance.tsx';
 import { SessionProvider } from './shared/auth/AuthContext.tsx';
 import { ProtectedRoute } from './shared/auth/ProtectedRoute.tsx';
 import { AppShell } from './widgets/AppShell/AppShell.tsx';
@@ -21,6 +22,7 @@ export function App() {
   return (
     <BrowserRouter>
       <SessionProvider>
+        <ThemeAppearance />
         {/\bMoneySaveAndroid\/1\b/.test(navigator.userAgent) && <LegacyAndroidUpdate />}
         <Routes>
           <Route path="/login" element={<LoginPage />} />

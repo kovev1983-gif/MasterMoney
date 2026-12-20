@@ -1,4 +1,5 @@
 import { tr } from '../shared/i18n/index.ts';
+import { ThemeSettings } from '../shared/appearance/ThemeSettings.tsx';
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { UserSettings } from '@msave/shared';
 import { meApi } from '../shared/api/client.ts';
@@ -31,12 +32,13 @@ function wallpaper(color:string, pattern:string, photo:string|null):CSSPropertie
 export function useWallpaper() {
   const settings = useSession().user?.settings ?? {};
   const photo = usePhoto(settings.backgroundPhotoId);
-  return wallpaper(settings.backgroundColor ?? '#f4f7fb',settings.backgroundPattern ?? 'plain',photo);
+  return wallpaper(settings.backgroundColor ?? 'var(--bg)',settings.backgroundPattern ?? 'plain',photo);
 }
 export function Appearance() {
   const {user,setUser} = useSession();
   const saved = user?.settings ?? {};
-  const [color,setColor] = useState(saved.backgroundColor ?? '#f4f7fb');
+  const [color,setColor] = useState<string | null>(saved.backgroundColor ?? null);
+  useEffect(() => { setColor(saved.backgroundColor ?? null); }, [saved.backgroundColor]);
   const [pattern,setPattern] = useState(saved.backgroundPattern ?? 'plain');
   const [photoId,setPhotoId] = useState(saved.backgroundPhotoId ?? null);
   const existing = usePhoto(photoId);
@@ -56,9 +58,10 @@ export function Appearance() {
     } catch (e) { setStatus(e instanceof Error ? e.message : tr("Не удалось сохранить фон")); }
     finally { setBusy(false); }
   }
-  return <fieldset className="appearance" disabled={busy}>
-    <div className="wallpaper appearance-preview" aria-label={tr("Предпросмотр фона")} style={wallpaper(color,pattern,preview ?? existing)} />
-    <strong>{tr("Цвет фона")}</strong><div className="color-swatches">{Object.entries(colors).map(([value,name]) =>
+  return <><ThemeSettings /><fieldset className="appearance" disabled={busy}>
+    <div className="wallpaper appearance-preview" aria-label={tr("Предпросмотр фона")} style={wallpaper(color ?? 'var(--bg)',pattern,preview ?? existing)} />
+    <strong>{tr("Цвет фона")}</strong><div className="color-swatches"><button type="button" aria-label={tr("Фон темы")} title={tr("Фон темы")} aria-pressed={color===null}
+      onClick={() => {setColor(null);setStatus('');}} style={{background:'var(--bg)'}}>{color===null?'✓':''}</button>{Object.entries(colors).map(([value,name]) =>
       <button key={value} type="button" title={name} aria-label={name} aria-pressed={color===value} style={{backgroundColor:value}}
         onClick={() => {setColor(value);setStatus('');}}>{color===value?'✓':''}</button>)}</div>
     <label className="field">{tr("Рисунок")}<select value={pattern} onChange={e => {setPattern(e.target.value);setStatus('');}}>
@@ -68,5 +71,5 @@ export function Appearance() {
       {(file || photoId) && <button className="btn btn--ghost" type="button" onClick={() => {setPhotoId(null);setFile(null);setStatus('');}}>{tr("Убрать картинку")}</button>}</div>
     <button type="button" className="btn btn--primary" onClick={() => void apply()}>{busy?tr("Сохранение…"):tr("Применить фон")}</button>
     {status && <span role="status">{status}</span>}
-  </fieldset>;
+  </fieldset></>;
 }

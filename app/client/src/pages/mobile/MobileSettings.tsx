@@ -21,7 +21,7 @@ const sections = [
   { id: 'sources', get label() { return tr("Источники дохода"); }, icon: 'budget' },
   { id: 'model', get label() { return tr("Модель DeepSeek"); }, icon: 'assistant' },
   { id: 'tabs', get label() { return tr("Нижняя панель"); }, icon: 'ledger' },
-  { id: 'appearance', get label() { return tr("Фон приложения"); }, icon: 'settings' },
+  { id: 'appearance', get label() { return tr("Оформление и темы"); }, icon: 'settings' },
 ] as const;
 
 export function MobileSettings() {

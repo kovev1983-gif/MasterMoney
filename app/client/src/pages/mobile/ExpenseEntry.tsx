@@ -164,10 +164,23 @@ export function ExpenseEntry({ today, active, onSaved, corrected, revision, impo
             disabled={busy} value={amount} aria-invalid={!!amount && !validAmount}
             onChange={e => { setAmount(e.target.value); setReceipt(null); setError(''); }} />
           <span aria-hidden="true">₽</span>
+          {!imported && <button className="quick-save" type="submit"
+            disabled={busy || !selected || !validAmount}
+            aria-label={busy ? tr("Записываем…") : expense ? tr("Записать расход") : tr("Записать доход")}
+            title={expense ? tr("Записать расход") : tr("Записать доход")}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>}
         </div>
         {active && selected && <EntryLimit today={today} date={date} category={selected} revision={revision}
           amount={validAmount ? kopeks : 0}/>}
       </div>
+      <div role="status" className="pocket-receipt">{receipt && <>
+        <span>{tr("Записано:")} {formatRub(receipt.amountKopeks, receipt.amountKopeks % 100 !== 0)} ₽ · {receiptCategory?.glyph} {receiptCategory?.name} · {displayDate(receipt.date)}</span>
+        {receipt.kind === 'expense' && <button type="button" className="receipt-edit" aria-label={tr("Изменить записанный расход")} onClick={() => setEditReceipt(true)}><Icon name="pencil" /></button>}
+      </>}</div>
+      {error && <p role="alert" className="pocket-error">{error}</p>}
       {active && <fieldset className="pocket-fields" disabled={busy}><DateRail today={today} value={date}
         onChange={d => setChosenDate(d === today ? null : d)} /></fieldset>}
       <fieldset className="pocket-categories" disabled={busy}>
@@ -194,15 +207,10 @@ export function ExpenseEntry({ today, active, onSaved, corrected, revision, impo
       </fieldset>
       {amount && !validAmount && <p className="pocket-error">{tr("Введите положительную сумму с точностью до копейки.")}</p>}
       {imported && duplicate === key && <p className="bank-warning" role="alert">{tr("В этот день уже есть запись на ту же сумму. Добавляйте её только в случае второй операции.")}</p>}
-      <button className="pocket-save" disabled={busy || !selected || !validAmount}>
+      {imported && <button className="pocket-save" disabled={busy || !selected || !validAmount}>
         {busy ? tr("Записываем…") : imported ? duplicate === key ? tr("Добавить ещё одну запись") : tr("Подтвердить и записать") :
           expense ? tr("Записать расход") : tr("Записать доход")} <span aria-hidden="true">→</span>
-      </button>
-      <div role="status" className="pocket-receipt">{receipt && <>
-        <span>{tr("Записано:")} {formatRub(receipt.amountKopeks, receipt.amountKopeks % 100 !== 0)} ₽ · {receiptCategory?.glyph} {receiptCategory?.name} · {displayDate(receipt.date)}</span>
-        {receipt.kind === 'expense' && <button type="button" className="receipt-edit" aria-label={tr("Изменить записанный расход")} onClick={() => setEditReceipt(true)}><Icon name="pencil" /></button>}
-      </>}</div>
-      {error && <p role="alert" className="pocket-error">{error}</p>}
+      </button>}
     </form>{editReceipt && receipt && <ExpenseEditor item={receipt} categories={categories ?? []} persons={persons}
       onClose={() => setEditReceipt(false)} onSaved={updated => { setReceipt(updated); setEditReceipt(false); onSaved(); }} />}</>
   );
