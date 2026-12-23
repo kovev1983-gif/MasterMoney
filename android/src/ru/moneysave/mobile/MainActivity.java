@@ -38,7 +38,7 @@ import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
     private static final String USB = "http://127.0.0.1:8082";
-    private static final String SITE = "https://money-save-pro.ru";
+    private static final String SITE = ServerAddress.CURRENT;
     private static final int INK = Color.rgb(18, 32, 76);
     private static final int BACKGROUND = Color.rgb(242, 245, 252);
     private SharedPreferences preferences;
@@ -123,7 +123,7 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
         }
-        origin = preferences.getString("origin", SITE);
+        origin = ServerAddress.migrate(preferences.getString("origin", SITE));
         if (origin.isEmpty() || "ru.moneysave.mobile.CONNECTION".equals(getIntent().getAction())) {
             showConnection("");
         } else {

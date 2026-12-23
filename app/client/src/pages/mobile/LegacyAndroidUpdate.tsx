@@ -25,7 +25,7 @@ export function LegacyAndroidUpdate() {
     return () => { abort.abort(); document.removeEventListener('visibilitychange', check); };
   }, []);
   if (!version) return null;
-  const url = 'https://money-save-pro.ru/downloads/MasterMoney-' + version + '.apk';
+  const url = 'https://master-money-save.com/downloads/MasterMoney-' + version + '.apk';
   async function update() {
     try { await navigator.clipboard.writeText(url); setCopyState('copied'); }
     catch { setCopyState('manual'); }

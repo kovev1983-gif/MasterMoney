@@ -1,6 +1,6 @@
 # MasterMoney for Android
 
-[Download MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk). Select **English** on the sign-in screen or in **Settings → App language**. On desktop, use **Profile → App language**. Your account keeps the preference across devices.
+[Download MasterMoney 0.7.0](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.7.0/MasterMoney.apk). Select **English** on the sign-in screen or in **Settings → App language**. On desktop, use **Profile → App language**. Your account keeps the preference across devices.
 
 The app loads its interface from the configured server. It requires Android 8 or later and an up-to-date Android System WebView. Notification import requires both a compatible APK and the current web interface. [See the overview](../README.md#review-bank-notifications-on-android).
 
@@ -23,7 +23,7 @@ From `android/`, run `./tests/test-banks.ps1 -Serial emulator-5584`, replacing t
 
 ## First USB connection
 
-Build the app or save [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney.apk) as `android/releases/MasterMoney-0.6.1.apk`. The connection script looks for ADB through `ADB`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, the standard Android Studio directory or PATH. For a custom SDK location, put its root path on one line in the local file `android/sdk.local`.
+Build the app or save [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.7.0/MasterMoney.apk) as `android/releases/MasterMoney-0.7.0.apk`. The connection script looks for ADB through `ADB`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, the standard Android Studio directory or PATH. For a custom SDK location, put its root path on one line in the local file `android/sdk.local`.
 
 1. Open MasterMoney on your computer at `http://localhost:8082`.
 2. Enable USB debugging in the phone's developer options. Connect a data cable and approve debugging for this computer.
@@ -32,13 +32,15 @@ Build the app or save [MasterMoney.apk](https://github.com/kovev1983-gif/MasterM
 
 ## Connect to your website
 
-On first launch, the app opens [money-save-pro.ru](https://money-save-pro.ru/). Sign in with your website account or select **Register**. Entries save to your budget on the server. To change the server address, open **Connection** in the app header or long-press the app icon.
+On first launch, the app opens [master-money-save.com](https://master-money-save.com/). Sign in with your website account or select **Register**. Entries save to your budget on the server. To change the server address, open **Connection** in the app header or long-press the app icon.
+
+Version 0.7.0 switches existing connections from the previous official domain to master-money-save.com. Custom servers and USB connections keep their addresses. Sign in with your existing account on the new domain; it uses the same ledger. The official domain change retains the account namespace used for pending bank notifications.
 
 You can also transfer the APK to your phone and open it in the Files app. If Android requests installation permission for that source, allow it for the app you use to open the APK.
 
 ## Build and update
 
-At launch and every 30 minutes, the app checks `/downloads/android.json` on money-save-pro.ru. When a newer version is available, select **Update app** and confirm installation in Android. Version 0.1.0 opens the download link in the phone's browser.
+At launch and every 30 minutes, the app checks `/downloads/android.json` on master-money-save.com. When a newer version is available, select **Update app** and confirm installation in Android. Older APKs can still download the update from the previous domain. Version 0.1.0 opens the download link in the phone's browser.
 
 Use PowerShell 7 to run `./build.ps1` with `JAVA_HOME` pointing to JDK 21 and `ANDROID_HOME` pointing to Android SDK Platform 36 with Build Tools 36.0.0. For custom paths, pass `-Jdk`, `-AndroidJar` and `-BuildTools`.
 

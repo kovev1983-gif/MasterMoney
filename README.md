@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://money-save-pro.ru/">
+  <a href="https://master-money-save.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/master-money-dark.svg">
       <img src="docs/brand/master-money-light.svg" width="378" alt="MasterMoney">
@@ -21,13 +21,13 @@
 <p align="center">
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/kovev1983-gif/MasterMoney?style=flat-square&amp;logo=github&amp;label=release&amp;color=3349ce"></a>
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases"><img alt="Total MasterMoney APK downloads on GitHub" src="https://img.shields.io/github/downloads/kovev1983-gif/MasterMoney/MasterMoney.apk?style=flat-square&amp;logo=android&amp;logoColor=white&amp;label=APK%20downloads&amp;color=087762&amp;displayAssetName=false"></a>
-  <a href="https://money-save-pro.ru/"><img alt="Open the MasterMoney website" src="https://img.shields.io/badge/Website-Open%20app-3349ce?style=flat-square&amp;logo=googlechrome&amp;logoColor=white"></a>
+  <a href="https://master-money-save.com/"><img alt="Open the MasterMoney website" src="https://img.shields.io/badge/Website-Open%20app-3349ce?style=flat-square&amp;logo=googlechrome&amp;logoColor=white"></a>
   <a href="https://yoomoney.ru/fundraise/1M4QD2RR724.261213"><img alt="Donate to MasterMoney via YooMoney" src="https://img.shields.io/badge/Donate-YooMoney-7136D5?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://money-save-pro.ru/"><strong>Open the website</strong></a> ·
-  <a href="https://money-save-pro.ru/mobile/"><strong>Mobile web</strong></a> ·
+  <a href="https://master-money-save.com/"><strong>Open the website</strong></a> ·
+  <a href="https://master-money-save.com/mobile/"><strong>Mobile web</strong></a> ·
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney-demo.html"><strong>Try the offline dashboard</strong></a> ·
   <a href="https://github.com/kovev1983-gif/MasterMoney/releases/latest/download/MasterMoney.apk"><strong>Download for Android</strong></a>
 </p>
@@ -38,7 +38,7 @@ In this example, you carried $4,360 over from November. By December 13, you’ve
 
 The dashboard shows both numbers. Switch to **Spending pace** to see where you’ll finish the month if you keep spending at the same rate.
 
-> The examples and screenshots use fictional amounts in US dollars. MasterMoney 0.6.1 does not support USD accounts or currency conversion.
+> The examples and screenshots use fictional amounts in US dollars. MasterMoney does not support USD accounts or currency conversion.
 
 <p align="center">
   <a href="docs/images/en/dashboard.png"><img src="docs/images/en/dashboard.png" width="31%" alt="Dashboard showing a $6,981 cash balance and $4,311 left in the December budget"></a>
@@ -51,10 +51,10 @@ Select any screenshot to enlarge it.
 ## Get started
 
 - **Explore the dashboard.** [Download the offline demo](https://github.com/kovev1983-gif/MasterMoney/releases/download/v0.6.1/MasterMoney-demo.html) and open the HTML file in a browser. Select **English** next to the logo, then try **Spending pace** or **Limits**. The demo comes with its own sample data and needs no login or bank access.
-- **Use a browser.** Open [the website](https://money-save-pro.ru/) or [the mobile interface](https://money-save-pro.ru/mobile/). You can add the mobile page to your home screen.
+- **Use a browser.** Open [the website](https://master-money-save.com/) or [the mobile interface](https://master-money-save.com/mobile/). You can add the mobile page to your home screen.
 - **Use Android.** Download [MasterMoney.apk](https://github.com/kovev1983-gif/MasterMoney/releases/latest/download/MasterMoney.apk) for Android 8 or later. The app loads the web interface from the configured server. Use the same account on the phone and in the browser to share your ledger.
 
-> **[MasterMoney 0.6.1](https://github.com/kovev1983-gif/MasterMoney/releases/tag/v0.6.1)** updates the app icon on Android and web shortcuts. Look for the white and gold M above a wallet and the word *money*. Install the signed APK over your current version to keep your settings.
+> **[MasterMoney 0.7.0](https://github.com/kovev1983-gif/MasterMoney/releases/tag/v0.7.0)** moves the app to master-money-save.com. It includes eight premium themes with light, dark and system modes, plus a Save button beside the amount. Install the signed APK over your current version, then sign in on the new domain with your existing account.
 
 Choose **English** at sign-in or in **Profile → App language** on desktop or **Settings → App language** on mobile. Your choice follows your account.
 
@@ -150,7 +150,7 @@ Add household members and photos in **Settings**. Use **Ask** to chat about your
 
 The **Views (14 days)** badge shows [GitHub’s 14-day page view total](https://docs.github.com/en/rest/metrics/traffic#get-page-views) for this repository and the date of the snapshot. The count can decrease as older days leave the window. The daily refresh runs on the maintainer’s computer when available. Only the [aggregate count and date](https://github.com/kovev1983-gif/MasterMoney/blob/codex/traffic/views.json) are published. Maintainers can see the breakdown in [Insights → Traffic](https://github.com/kovev1983-gif/MasterMoney/graphs/traffic).
 
-**APK downloads** counts downloads of `MasterMoney.apk` across [GitHub releases](https://github.com/kovev1983-gif/MasterMoney/releases). Direct downloads from money-save-pro.ru, source archives and in-app updates are separate. A download does not confirm an installation.
+**APK downloads** counts downloads of `MasterMoney.apk` across [GitHub releases](https://github.com/kovev1983-gif/MasterMoney/releases). Direct downloads from master-money-save.com, source archives and in-app updates are separate. A download does not confirm an installation.
 
 ## Run locally
 

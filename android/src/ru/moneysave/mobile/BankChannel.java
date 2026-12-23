@@ -137,7 +137,7 @@ final class BankChannel {
         String account=user;
         BankStore.worker.execute(() -> {
             try {
-                String owner=BankStore.hash(origin+"|"+account);
+                String owner=BankStore.hash(ServerAddress.accountScope(origin)+"|"+account);
                 BankStore store=new BankStore(activity);
                 if (!store.owns(owner) && BankStore.exists(activity)) {
                     if (!"bind".equals(action)) return;
